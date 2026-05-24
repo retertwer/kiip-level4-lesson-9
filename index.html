@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIIP Level 4 Lesson 9 Quiz - 사건과 사고</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Noto Sans KR', sans-serif;
+            background-color: #0A0E1A;
+            color: #FFFFFF;
+        }
+        .custom-card {
+            background-color: #161B2E;
+        }
+        .active-glow {
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Header Section -->
+    <header class="border-b border-gray-800 bg-[#111625] sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="text-3xl">⚠️</span>
+                <div>
+                    <h1 class="text-lg font-bold text-yellow-400">KIIP កម្រិត 4 - មេរៀនទី 9</h1>
+                    <p class="text-xs text-gray-400">사건과 사고 (ព្រឹត្តិការណ៍ និងគ្រោះថ្នាក់)</p>
+                </div>
+            </div>
+            <!-- Lesson Quick Link Indicator -->
+            <div class="bg-gray-800 px-3 py-1.5 rounded-lg text-xs font-medium text-gray-300 border border-gray-700">
+                Level 4 • Lesson 9
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto p-4 flex flex-col justify-center">
+        
+        <!-- Start Screen -->
+        <div id="start-screen" class="custom-card p-6 rounded-2xl border border-gray-800 text-center space-y-6 active-glow my-6">
+            <div class="inline-flex p-4 bg-yellow-500/10 rounded-full text-yellow-400 text-5xl mb-2">
+                🚨
+            </div>
+            <h2 class="text-2xl font-bold text-white">កម្មវិធីតេស្តសាកល្បង KIIP កម្រិត 4 មេរៀនទី 9</h2>
+            <p class="text-sm text-gray-400 leading-relaxed max-w-lg mx-auto">
+                សូមស្វាគមន៍មកកាន់ការសាកល្បងសមត្ថភាពស្វ័យសិក្សា! វិញ្ញាសានេះមាន ៣០ សំណួរពេញលេញ ផ្ដោតលើប្រធានបទ <span class="text-yellow-400 font-semibold">"사건과 사고" (ព្រឹត្តិការណ៍ និងគ្រោះថ្នាក់)</span>, វេយ្យាករណ៍ <span class="text-yellow-400 font-semibold">-을 뻔하다</span> និង <span class="text-yellow-400 font-semibold">-으로 인해</span> ព្រមទាំងការអានយល់ន័យ និងវប្បធម៌ទំព័រ 130 "사고와 예방"។
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-md mx-auto text-left text-xs text-gray-300">
+                <div class="bg-[#0A0E1A] p-3 rounded-xl border border-gray-800 flex items-center space-x-2">
+                    <span class="text-lg">📝</span>
+                    <span><strong>១-១០:</strong> ពាក្យសព្ទ & វេយ្យាករណ៍</span>
+                </div>
+                <div class="bg-[#0A0E1A] p-3 rounded-xl border border-gray-800 flex items-center space-x-2">
+                    <span class="text-lg">📖</span>
+                    <span><strong>១១-២៥:</strong> ការអានយល់ន័យ</span>
+                </div>
+                <div class="bg-[#0A0E1A] p-3 rounded-xl border border-gray-800 flex items-center space-x-2">
+                    <span class="text-lg">🇰🇷</span>
+                    <span><strong>២៦-៣០:</strong> វប្បធម៌ & សុវត្ថិភាព</span>
+                </div>
+            </div>
+
+            <button onclick="quizManager.startQuiz()" class="w-full sm:w-auto bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-bold px-8 py-3.5 rounded-xl transition duration-200 transform hover:scale-105 active:scale-95 text-base shadow-lg shadow-yellow-500/20">
+                ចាប់ផ្ដើមធ្វើតេស្តសាកល្បង
+            </button>
+        </div>
+
+        <!-- Quiz Container Screen -->
+        <div id="quiz-container" class="hidden space-y-6 my-4">
+            
+            <!-- Quiz Progress and Info Row -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#111625] p-3 rounded-xl border border-gray-800 text-xs text-gray-400">
+                <div class="flex items-center space-x-2">
+                    <span id="question-badge" class="bg-yellow-500/10 text-yellow-400 px-2.5 py-1 rounded-md font-bold uppercase tracking-wider">សំណួរទី ១</span>
+                    <span id="section-badge" class="bg-gray-800 px-2.5 py-1 rounded-md text-gray-300 font-medium">ផ្នែកពាក្យសព្ទ និងវេយ្យាករណ៍</span>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end space-x-4">
+                    <div class="flex items-center space-x-1">
+                        <span>🎯 ពិន្ទុ៖</span>
+                        <span id="score-counter" class="font-bold text-white text-sm">0/0</span>
+                    </div>
+                    <div class="w-24 bg-gray-800 h-2 rounded-full overflow-hidden">
+                        <div id="progress-bar-fill" class="bg-yellow-500 h-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="custom-card p-6 rounded-2xl border border-gray-800 space-y-5">
+                
+                <!-- Korean Text & TTS Play/Pause -->
+                <div class="flex items-start justify-between gap-4">
+                    <div class="space-y-1 flex-grow">
+                        <span class="text-xs text-yellow-500 font-semibold uppercase tracking-wider">សំណួរជាភាសាកូរ៉េ (한국어 សាកល្បងសមត្ថភាព)</span>
+                        <h3 id="question-text-ko" class="text-lg sm:text-xl font-bold text-white leading-relaxed tracking-wide"></h3>
+                        
+                        <!-- Dynamic Hidden Question Translation (Controlled by hint button or revealed after answering) -->
+                        <div id="question-translation-block" class="hidden pt-2 border-t border-gray-800/40 mt-3 transition duration-300">
+                            <span class="text-xs text-blue-400 font-semibold uppercase tracking-wider">សេចក្ដីប្រែជាភាសាខ្មែរ</span>
+                            <p id="question-text-kh" class="text-sm text-gray-300 mt-1"></p>
+                            <p id="question-pronunciation" class="text-xs text-gray-400 italic mt-1"></p>
+                        </div>
+                    </div>
+
+                    <!-- TTS Control Button -->
+                    <button id="tts-btn" onclick="soundEngine.togglePlay()" class="bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-400 p-3 rounded-xl border border-yellow-500/20 flex-shrink-0 transition duration-200 active:scale-95" title="ស្តាប់ការបញ្ចេញសំឡេង">
+                        <svg id="speaker-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M12 18.75V5.25L7.75 9H4.5a.75.75 0 00-.75.75v4.5c0 .414.336.75.75.75h3.25L12 18.75z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Game Power-up Hints Panel -->
+                <div id="powerups-panel" class="grid grid-cols-3 gap-2 bg-[#0A0E1A] p-2.5 rounded-xl border border-gray-800/80">
+                    <button id="powerup-trans-q" onclick="hintsEngine.translateQuestion()" class="flex flex-col items-center justify-center p-2 rounded-lg bg-[#161B2E] hover:bg-yellow-500/10 border border-gray-800 text-gray-400 hover:text-yellow-400 transition text-[10px] sm:text-xs">
+                        <span>🔍 បកប្រែសំណួរ</span>
+                    </button>
+                    <button id="powerup-5050" onclick="hintsEngine.trigger5050()" class="flex flex-col items-center justify-center p-2 rounded-lg bg-[#161B2E] hover:bg-yellow-500/10 border border-gray-800 text-gray-400 hover:text-yellow-400 transition text-[10px] sm:text-xs">
+                        <span>🌓 កាត់ ៥០/៥០</span>
+                    </button>
+                    <button id="powerup-trans-a" onclick="hintsEngine.translateAnswers()" class="flex flex-col items-center justify-center p-2 rounded-lg bg-[#161B2E] hover:bg-yellow-500/10 border border-gray-800 text-gray-400 hover:text-yellow-400 transition text-[10px] sm:text-xs">
+                        <span>📝 បកប្រែចម្លើយ</span>
+                    </button>
+                </div>
+
+                <!-- Answer Options Selection -->
+                <div id="options-container" class="space-y-3">
+                    <!-- Options injected dynamically by JS -->
+                </div>
+
+                <!-- Feedback & Advanced Explanation Block (Hidden until answered) -->
+                <div id="explanation-card" class="hidden bg-[#111625] p-5 rounded-xl border-l-4 border-yellow-500 space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <span id="correct-status-emoji" class="text-xl"></span>
+                        <h4 id="correct-status-text" class="font-bold text-sm"></h4>
+                    </div>
+                    
+                    <div class="space-y-2 text-xs sm:text-sm">
+                        <div class="text-gray-300">
+                            <span class="font-bold text-yellow-400">ការពន្យល់លម្អិត (Explanation):</span>
+                            <p id="explanation-text" class="mt-1 leading-relaxed text-gray-300"></p>
+                        </div>
+
+                        <!-- Word-by-Word Vocabulary Breakdown -->
+                        <div id="vocab-breakdown-container" class="space-y-1.5 pt-3 border-t border-gray-800/60 mt-3">
+                            <span class="font-bold text-blue-400 text-xs uppercase tracking-wider block">បំបែកពាក្យសព្ទគន្លឹះ (Vocabulary Breakdown):</span>
+                            <div id="vocab-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+                                <!-- Vocab items added dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Next & Navigation Button -->
+            <div class="flex justify-end">
+                <button id="next-btn" onclick="quizManager.nextQuestion()" class="hidden bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-bold px-6 py-2.5 rounded-xl transition duration-200">
+                    សំណួរបន្ទាប់ &rarr;
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Results & Review screen -->
+        <div id="result-screen" class="hidden custom-card p-6 rounded-2xl border border-gray-800 space-y-6">
+            <div class="text-center space-y-3">
+                <div class="inline-flex p-4 bg-yellow-500/10 rounded-full text-yellow-400 text-5xl mb-1">
+                    🏆
+                </div>
+                <h2 class="text-2xl font-bold text-white">លទ្ធផលនៃការសាកល្បងសមត្ថភាព</h2>
+                <p class="text-sm text-gray-400">អ្នកឆ្លើយត្រូវ <span id="final-score" class="text-yellow-400 font-bold text-lg">0</span> ក្នុងចំណោម <span class="font-bold text-white">30 สរុប</span></p>
+                
+                <!-- Performance Rating message -->
+                <p id="rating-message" class="text-sm font-semibold text-gray-300"></p>
+            </div>
+
+            <!-- Review Actions -->
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button onclick="quizManager.restartQuiz()" class="bg-yellow-500 hover:bg-yellow-600 text-slate-900 font-bold px-6 py-3 rounded-xl transition duration-200">
+                    🔄 ព្យាយាមម្ដងទៀត
+                </button>
+                <button onclick="reviewManager.enableReviewMode()" class="bg-gray-800 hover:bg-gray-700 text-white font-bold px-6 py-3 rounded-xl border border-gray-700 transition duration-200">
+                    🔍 ឆែកមើលចម្លើយឡើងវិញ
+                </button>
+            </div>
+
+            <!-- Complete List of Questions for instant selection review -->
+            <div id="review-list" class="hidden space-y-3 pt-6 border-t border-gray-800">
+                <h3 class="text-sm font-bold text-yellow-400 uppercase tracking-wider mb-2">បញ្ជីសំណួរឡើងវិញ (Quick Question Directory)</h3>
+                <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+                    <!-- Button matrix generated by code -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="bg-[#080B14] py-4 text-center border-t border-gray-800/80 text-xs text-gray-500">
+        <p>© 2026 ស្វ័យសិក្សា KIIP កម្រិត 4 - រចនាសម្ព័ន្ធវិញ្ញាសា 30 សំណួរ។ គ្រប់មុខងារដំណើរការល្អឥតខ្ចោះ។</p>
+    </footer>
+
+    <script>
+        // Database of 30 structured questions on KIIP Level 4 Lesson 9
+        const quizDatabase = [
+            {
+                id: 1,
+                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
+                questionKo: "과속을 하다가 앞 차를 뒤에서 들이받는 ________ 사고를 냈다.",
+                questionKh: "ដោយសារបើកបរលឿនហួសកំណត់ ក៏បានបុកគូទឡានខាងមុខពីក្រោយ បង្កជាគ្រោះថ្នាក់ ________។",
+                options: [
+                    { ko: "추돌", kh: "ការបុកពីក្រោយ (Rear-end collision)" },
+                    { ko: "침수", kh: "ការលិចទឹក" },
+                    { ko: "도난", kh: "អំពើចោរកម្ម" },
+                    { ko: "화재", kh: "អគ្គិភ័យ" }
+                ],
+                answerIndex: 0,
+                explanation: "ការបុកគូទឡានដែលកំពុងធ្វើដំណើរទៅមុខពីក្រោយហៅថា '추돌 사고' (Rear-end Collision)។",
+                pronunciation: "ក្វា-សុក-ឃឺល ហា-ដា-កា អាប់ ឆា-រឺល ទ្វី-អេ-ស៊ើ ធឺ-រី-បាន-នឺន ឈូ-ដុល សា-គូ-រឺល ណេត-តា។",
+                vocabBreakdown: [
+                    { word: "과속", meaning: "ការបើកបរហួសល្បឿនកំណត់" },
+                    { word: "추돌 사고", meaning: "គ្រោះថ្នាក់បុកពីក្រោយ" },
+                    { word: "앞 차", meaning: "ឡានខាងមុខ" }
+                ]
+            },
+            {
+                id: 2,
+                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
+                questionKo: "건물에서 ________가 발생해 소방차들이 불을 끄기 위해 신속하게 출동했다.",
+                questionKh: "មាន ________ កើតឡើងនៅក្នុងអគារ ទើបឡានទឹកជាច្រើនគ្រឿងចេញមកពន្លត់ជាប្រញាប់។",
+                options: [
+                    { ko: "지진", kh: "ការរញ្ជួយដី" },
+                    { ko: "화재", kh: "អគ្គិភ័យ / ភ្លើងឆេះ" },
+                    { ko: "침수", kh: "ការលិចទឹក" },
+                    { ko: "폭설", kh: "ការធ្លាក់ទឹកកកខ្លាំង" }
+                ],
+                answerIndex: 1,
+                explanation: " 화재 (អគ្គិភ័យ) ត្រូវប្រើជាមួយ 불을 끄다 (ពន្លត់ភ្លើង) និង 소방차 (ឡានទឹក)។",
+                pronunciation: "ខន-មុល-រ៉េស៊ើ ហ្វា-ជែ-កា បាល-ស៊ែង-ហេ សូ-បាំង-ឆា-ឌឺល ប៊ុល-រឺល គឺ-គី វី-ហេ ស៊ីន-សុខ-ហា-កេ ឈុល-ដុង-ហេត-តា។",
+                vocabBreakdown: [
+                    { word: "건물", meaning: "អគារ" },
+                    { word: "화재", meaning: "ភ្លើងឆេះ / អគ្គិភ័យ" },
+                    { word: "소방차", meaning: "ឡានពន្លត់អគ្គិភ័យ" }
+                ]
+            },
+            {
+                id: 3,
+                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
+                questionKo: "만원 버스 안에서 가방을 몰래 열고 지갑을 가져가는 ________ 피해를 당했다.",
+                questionKh: "នៅក្នុងឡានក្រុងដែលណែនណាន់តាន់តាប់ មានគេលួចបើកកាបូបយកកាបូបលុយទៅ បង្កជាការខូចខាតដោយសារ ________។",
+                options: [
+                    { ko: "음주 운전", kh: "ការបើកបរស្រវឹង" },
+                    { ko: "강도", kh: "ការប្លន់" },
+                    { ko: "소매치기", kh: "ការលួចកាត់កាបូប/ចោរឆក់" },
+                    { ko: "신호 위반", kh: "ការល្មើសភ្លើងសញ្ញា" }
+                ],
+                answerIndex: 2,
+                explanation: "សកម្មភាពលួចលុយ ឬកាបូបយ៉ាងស្ងៀមស្ងាត់ពីក្នុងកាបូបជនរងគ្រោះនៅកន្លែងកកកុញហៅថា 소매치기 (ចោរលួចកាត់កាបូប)។",
+                pronunciation: "ម៉ាន-វ៉ន ប៊ើ-ស៊ឺ អាន-ណេស៊ើ ខា-បាំង-អ៊ឺល ម៉ុល-រេ យ៉ល-កូ ជី-កាប់-ប៊ឺល ខា-ច្យូ-ខា-នឺន សូ-ម៉េ-ឈី-គី ភី-ហេ-រឺល ថាំង-ហេត-តា។",
+                vocabBreakdown: [
+                    { word: "만원 버스", meaning: "ឡានក្រុងដែលណែនមនុស្ស" },
+                    { word: "소매치기", meaning: "ចោរឆក់ / លួចកាត់កាបូប" },
+                    { word: "지갑", meaning: "កាបូបលុយ" }
+                ]
+            },
+            {
+                id: 4,
+                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
+                questionKo: "사고로 크게 다쳤지만 다행히 치료를 받아 현재 ________이 없습니다.",
+                questionKh: "ទោះបីជារងរបួសធ្ងន់ធ្ងរក្នុងគ្រោះថ្នាក់ ប៉ុន្តែសំណាងល្អទទួលបានការព្យាបាលទាន់ពេល ឥឡូវនេះ ________។",
+                options: [
+                    { ko: "생명에 지장", kh: "មិនប៉ះពាល់ដល់អាយុជីវិតឡើយ" },
+                    { ko: "실종될 염려", kh: "ការបារម្ភពីការបាត់ខ្លួន" },
+                    { ko: "피해를 입을 일", kh: "ការរងគ្រោះខូចខាត" },
+                    { ko: "조치를 취할 필요", kh: "តម្រូវការចាត់វិធានការ" }
+                ],
+                answerIndex: 0,
+                explanation: "생명에 지장이 없다 មានន័យថា 'មិនមានគ្រោះថ្នាក់ដល់អាយុជីវិត ឬប៉ះពាល់ដល់ជីវិតឡើយ'។",
+                pronunciation: "សា-គូ-រ៉ូ គឺ-គេ ថា-ឈ្យត-ជី-ម៉ាន ថា-ហេង-ងី ឈី-រ្យូ-រឺល ផា-ដា ហ្យន់-ជែ ស៊ែង-ម្យង់-អេ ជី-ចាំង-ងី អប់-ស៊ុម-នី-ដា។",
+                vocabBreakdown: [
+                    { word: "크게 다치다", meaning: "រងរបួសធ្ងន់ធ្ងរ" },
+                    { word: "생명에 지장이 없다", meaning: "មិនមានគ្រោះថ្នាក់ដល់ជីវិត" },
+                    { word: "현재", meaning: "បច្ចុប្បន្ន / ពេលនេះ" }
+                ]
+            },
+            {
+                id: 5,
+                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
+                questionKo: "폭우로 지하철역 입구가 계단 아래까지 수물에 잠기는 ________ 사고가 일어났다.",
+                questionKh: "ដោយសារភ្លៀងធ្លាក់ខ្លាំង ច្រកចូលស្ថានីយ៍រថភ្លើងក្រោមដីត្រូវបានជន់លិចទៅដោយទឹក រហូតដល់ក្រោមជណ្តើរ បង្កជាការ ________។",
+                options: [
+                    { ko: "지진", kh: "ការរញ្ជួយដី" },
+                    { ko: "침수", kh: "ការជន់លិចទឹក / លិចលង់" },
+                    { ko: "폭설", kh: "ការធ្លាក់ព្រិលខ្លាំង" },
+                    { ko: "화재", kh: "អគ្គិភ័យ" }
+                ],
+                answerIndex: 1,
+                explanation: " 침수 (ការជន់លិច) សំដៅលើការដែលទឹកជំនន់ជន់ជោរលិចផ្ទះសម្បែង ឬផ្លូវថ្នល់។",
+                pronunciation: "ផុក-អ៊ូ-រ៉ូ ជី-ហា-ឆល-យ៉ុក អ៊ីប-គូ-កា គ្យេ-ដាន អា-រេ-កា-ជី ស៊ូ-មុល-រេ ចាម-គី-នឺន ឈីម-ស៊ូ សា-គូ-កា អ៊ី-រ៉ូ-ណាត់-តា។",
+                vocabBreakdown: [
+                    { word: "폭우", meaning: "ភ្លៀងធ្លាក់ខ្លាំង" },
+                    { word: "지하철역 입구", meaning: "ច្រកចូលស្ថានីយ៍រថភ្លើងក្រោមដី" },
+                    { word: "침수", meaning: "ការលិចលង់" }
+                ]
+            },
+            {
+                id: 6,
+                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
+                questionKo: "바닥이 빙판길이라 너무 미끄러워서 넘어________ 혼났다.",
+                questionKh: "ដោយសារផ្លូវមានកកកុញទៅដោយទឹកកក និងរអិលខ្លាំង ខ្ញុំស្ទើរតែ ________ ទៅហើយ។",
+                options: [
+                    { ko: "지도록", kh: "ដើម្បីឱ្យដួល" },
+                    { ko: "질 뻔해서", kh: "ស្ទើរតែដួលទៅហើយ (ទើបភ័យលោះព្រលឹង)" },
+                    { ko: "지고 나서", kh: "បន្ទាប់ពីដួលរួច" },
+                    { ko: "질까 봐", kh: "ខ្លាចក្រែងលោដួល" }
+                ],
+                answerIndex: 1,
+                explanation: "ទម្រង់ '-을 뻔하다' ប្រើដើម្បីបង្ហាញពីសកម្មភាពមួយដែលស្ទើរតែនឹងកើតឡើងទៅហើយ ប៉ុន្តែមិនបានកើតឡើងជាក់ស្តែងនោះទេ។",
+                pronunciation: "ផា-ដាក-គី ភីង-ផាន់-គីល-រី-រ៉ា ណូ-មូ មី-គី-រ៉ូ-វ៉ូ-ស៊ើ ណូ-ម៉ូ-ជីល ប៉ន់-ហេ-ស៊ើ ហុន-ណាត់-តា។",
+                vocabBreakdown: [
+                    { word: "빙판길", meaning: "ផ្លូវកកទឹកកករអិល" },
+                    { word: "넘어질 뻔하다", meaning: "ស្ទើរតែដួលទៅហើយ" },
+                    { word: "혼났다", meaning: "ជួបការលំបាកខ្លាំង / ភ័យលោះព្រលឹង" }
+                ]
+            },
+            {
+                id: 7,
+                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
+                questionKo: "갑작스러운 폭설________ 도로가 모두 마비되고 차들이 움직이지 못했다.",
+                questionKh: "________ ការធ្លាក់ព្រិលយ៉ាងគំហុកភ្លាមៗ ផ្លូវថ្នល់ទាំងអស់ត្រូវបានកកស្ទះ ហើយ موឡានមិនអាចធ្វើដំណើរបានឡើយ។",
+                options: [
+                    { ko: "으로 인해", kh: "ដោយសារតែ / បង្កឡើងដោយ (Formal Cause)" },
+                    { ko: "에 비해", kh: "បើប្រៀបធៀបជាមួយ" },
+                    { ko: "을 뻔해서", kh: "ស្ទើរតែ..." },
+                    { ko: "기 마련이라", kh: "ជាធម្មតាតែងតែ..." }
+                ],
+                answerIndex: 0,
+                explanation: "'-으로 인해' ជាទម្រង់ផ្លូវការសម្រាប់បង្ហាញពីមូលហេតុ ឬប្រភពដែលបង្កឱ្យមានលទ្ធផលអវិជ្ជមាន ឬគ្រោះមហន្តរាយ។",
+                pronunciation: "ខាប់-ចាក់-ស៊ឺ-រ៉ូ-អ៊ុន ផុក-ស៊ល-ឡូ អ៊ីន-ហេ ថូ-រូ-កា ម៉ូ-ឌូ ម៉ា-ប៊ី-ទ្វេ-កូ ឆា-ឌឺល-រី អ៊ុម-ជី-គី-ជី ម៉ុត-ហេត-តា។",
+                vocabBreakdown: [
+                    { word: "폭설", meaning: "ការធ្លាក់ព្រិលខ្លាំង" },
+                    { word: "-으로 인해", meaning: "ដោយសារតែ (មូលហេតុ)" },
+                    { word: "마비되다", meaning: "ខ្វិន / គាំងដំណើរការមិនរួច" }
+                ]
+            },
+            {
+                id: 8,
+                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
+                questionKo: "휴대폰을 보며 길을 걷다가 하마터면 마주 오는 오토바이에 부딪________.",
+                questionKh: "ខ្ញុំដើរបណ្តើរមើលទូរស័ព្ទដៃបណ្តើរ សឹងតែ ________ ម៉ូតូដែលជិះមកចំពីមុខទៅហើយ។",
+                options: [
+                    { ko: "칠 뻔했다", kh: "ស្ទើរតែបុកទៅហើយ (Almost collided)" },
+                    { ko: "치도록 했다", kh: "ធ្វើឱ្យបុក" },
+                    { ko: "쳐야 했다", kh: "ត្រូវតែបុក" },
+                    { ko: "치게 되었다", kh: "បានក្លាយជាបុក" }
+                ],
+                answerIndex: 0,
+                explanation: "ពាក្យ '하마터면' (សឹងតែ/ស្ទើរតែ) តែងតែទៅជាមួយវេយ្យាករណ៍ '-을 뻔했다' ដើម្បីបញ្ជាក់ថារឿងអាក្រក់មួយស្ទើរតែបានកើតឡើង។",
+                pronunciation: "ហ្យូ-ដេ-ភុន-ណុល ភូ-ម្យើ គីល-រឺល ខត-ដា-កា ហា-ម៉ា-ថើ-ម្យន់ ម៉ា-ជូ អូ-នឺន អូ-ថូ-បា-អ៊ី-អេ ពូ-ឌី-ឈីល ប៉ន់-ហេត-តា។",
+                vocabBreakdown: [
+                    { word: "하마터면", meaning: "សឹងតែ / ស្ទើរតែ" },
+                    { word: "부딪치다", meaning: "បុក / ទង្គិច" },
+                    { word: "-을 뻔했다", meaning: "ស្ទើរតែនឹង (ប៉ុន្តែមិនបានកើតឡើង)" }
+                ]
+            },
+            {
+                id: 9,
+                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
+                questionKo: "최근 지구 온난화________ 이상 기후 현상이 세계 곳곳에서 나타나고 있습니다.",
+                questionKh: "នាពេលថ្មីៗនេះ ________ ការឡើងកំដៅនៃភពផែនដី បាតុភូតអាកាសធាតុប្រែប្រួលខុសប្រក្រតីកំពុងកើតឡើងនៅគ្រប់ទិសទីលើពិភពលោក។",
+                options: [
+                    { ko: "조차", kh: "សូម្បីតែ" },
+                    { ko: "로 인해", kh: "ដោយសារតែ / បង្កឡើងដោយ" },
+                    { ko: "에 대해", kh: "អំពី" },
+                    { ko: "을 뻔한", kh: "ដែលស្ទើរតែ..." }
+                ],
+                answerIndex: 1,
+                explanation: "지구 온난화 (ការឡើងកំដៅផែនដី) គឺជាមូលហេតុចម្បង ទើបត្រូវប្រើជាមួយ '로 인해' (ដោយសារតែ)។",
+                pronunciation: "ឆ្វេ-គឹន ជី-គូ អុន-ណាន-ហ្វា-រូ អ៊ីន-ហេ អ៊ី-សាំង គី-ហ៊ូ ហ្យន់-សាំង-ងី សេ-គ្យេ ខុត-ខុត-ស៊ើ ណា-ថា-ណា-កូ អ៊ីត-ស៊ុម-នី-ដា។",
+                vocabBreakdown: [
+                    { word: "지구 온난화", meaning: "ការឡើងកម្តៅផែនដី" },
+                    { word: "이상 기후", meaning: "អាកាសធាតុប្រែប្រួលខុសប្រក្រតី" },
+                    { word: "세계 곳곳", meaning: "គ្រប់ទិសទីលើពិភពលោក" }
+                ]
+            },
+            {
+                id: 10,
+                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
+                questionKo: "밑줄 친 부분과 의미가 가장 비슷한 것을 고르십시오.\n\n사고를 <u>예방하려면</u> 평소에 안전 수칙을 잘 지켜야 합니다.",
+                questionKh: "សូមជ្រើសរើសពាក្យដែលមានន័យដូចគ្នាទៅនឹងពាក្យដែលបានគូសបន្ទាត់ក្រោម៖\n\nប្រសិនបើចង់ <u>ការពារ/ទប់ស្កាត់</u> គ្រោះថ្នាក់ ជាប្រចាំយើងត្រូវគោរពច្បាប់សុវត្ថិភាពឱ្យបានល្អ។",
+                options: [
+                    { ko: "막으려면", kh: "ប្រសិនបើចង់ទប់ស្កាត់ / ការពារ (To block / To prevent)" },
+                    { ko: "신고하려면", kh: "ប្រសិនបើចង់រាយការណ៍" },
+                    { ko: "구조하려면", kh: "ប្រសិនបើចង់ជួយសង្គ្រោះ" },
+                    { ko: "피해를 입으려면", kh: "ប្រសិនបើចង់រងការខូចខាត" }
+                ],
+                answerIndex: 0,
+                explanation: "ពាក្យ 예방하다 (ការពារ/បង្ការ) មានន័យដូចគ្នានឹង 막다 (ទប់ស្កាត់/បង្ការមិនឱ្យកើតឡើង)។",
+                pronunciation: "សា-គូ-រឺល យ៉េ-បាំង-ហា-ល្យើ-ម្យន់ ផ្យង់-សូ-អេ អាន-ចន់ ស៊ូ-ឈីក-ឃឺល ឆាល ជី-ឃ្យើ-យ៉ា ហាម-នី-ដា។",
+                vocabBreakdown: [
+                    { word: "예방하다", meaning: "បង្ការ / ការពារជាមុន" },
+                    { word: "막다", meaning: "រាំងខ្ទប់ / ការពារ" },
+                    { word: "안전 수칙", meaning: "ច្បាប់/ក្រិត្យក្រមសុវត្ថិភាព" }
+                ]
+            },
+            {
+                id: 11,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음 글을 읽고 물음에 답하십시오.\n\n민수 씨는 어제 차를 운전하고 퇴근하던 중에 깜짝 놀랄 일을 겪었습니다. 앞 차가 갑자기 멈춰 서는 바람에 급브레이크를 밟았습니다. 하마터면 큰 사고가 날 뻔했습니다. 민수 씨는 운전 중에 스마트폰을 보거나 한눈을 팔면 안 된다는 것을 다시 한번 깨달았습니다.\n\n민수 씨가 어제 겪은 일은 무엇입니까?",
+                questionKh: "អានអត្ថបទខាងក្រោម រួចឆ្លើយសំណួរ៖\n\nកាលពីម្សិលមិញ ពេលកំពុងបើកឡានត្រឡប់ទៅផ្ទះវិញ លោក មីនស៊ូ បានជួបប្រទះរឿងគួរឱ្យភ្ញាក់ផ្អើលមួយ។ ដោយសារតែឡានខាងមុខស្រាប់តែឈប់ភ្លាមៗ លោកក៏បានជាន់ហ្វ្រាំងបន្ទាន់។ ស្ទើរតែមានគ្រោះថ្នាក់ចរាចរណ៍ធំកើតឡើងទៅហើយ។ លោក មីនស៊ូ បានដឹងខ្លួនច្បាស់ជាថ្មីម្តងទៀតថា ពេលកំពុងបើកបរ មិនត្រូវមើលទូរស័ព្ទដៃ ឬរំភើបអារម្មណ៍ទៅផ្សេងឡើយ។\n\nតើលោក មីនស៊ូ បានជួបប្រទះរឿងអ្វីកាលពីម្សិលមិញ?",
+                options: [
+                    { ko: "앞 차를 박는 교통사고를 냈다.", kh: "បានបុកឡានខាងមុខ បង្កជាគ្រោះថ្នាក់ចរាចរណ៍ពិតមែន។" },
+                    { ko: "교통사고가 날 뻔한 위기를 겪었다.", kh: "បានជួបវិបត្តិស្ទើរតែមានគ្រោះថ្នាក់ចរាចរណ៍កើតឡើងទៅហើយ។" },
+                    { ko: "스마트폰을 버스에 두고 내렸다.", kh: "បានភ្លេចទូរស័ព្ទដៃនៅលើឡានក្រុង។" },
+                    { ko: "퇴근 시간에 늦어 회사에 남았다.", kh: "ដោយសារយឺតម៉ោងត្រឡប់ទៅផ្ទះ ក៏នៅសល់ក្នុងក្រុមហ៊ុន។" }
+                ],
+                answerIndex: 1,
+                explanation: "អត្ថបទបញ្ជាក់ថា '하마터면 큰 사고가 날 뻔했습니다' (ស្ទើរតែមានគ្រោះថ្នាក់ធំកើតឡើងទៅហើយ ប៉ុន្តែជាក់ស្តែងមិនបានបុកគ្នាពិតប្រាកដទេ)។",
+                pronunciation: "មីន-ស៊ូ ស៊ី-នឺន អ៊ើ-ជេ ឆា-រឺល អ៊ុន-ចន់-ហា-កូ ថ្វេ-គឹន-ហា-ទន់ ជុង-អេ ខាំ-ចាក់ ណុល-រ៉ាល អ៊ីល-រឺល គ្យក-កក-ស៊ុម-នី-ដា...",
+                vocabBreakdown: [
+                    { word: "퇴근하다", meaning: "ចេញពីធ្វើការត្រឡប់ទៅផ្ទះ" },
+                    { word: "급브레이크", meaning: "ហ្វ្រាំងបន្ទាន់" },
+                    { word: "사고가 날 뻔하다", meaning: "ស្ទើរតែមានគ្រោះថ្នាក់ទៅហើយ" }
+                ]
+            },
+            {
+                id: 12,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음 뉴스를 읽고 질문에 답하십시오.\n\n[뉴스] 어제 오후 8시경 한 아파트 3층에서 대형 화재가 발생했습니다. 이 화재는 주민의 사소한 부주의로 인해 시작된 것으로 보입니다. 소방관들의 신속한 화재 진압 덕분에 다행히 인명 피해는 없었으나 일부 가구가 그을리는 재산 피해를 입었습니다.\n\n이 화재의 원인은 무엇입니까?",
+                questionKh: "អានព័ត៌មានខាងក្រោម រួចឆ្លើយសំណួរ៖\n\n[ព័ត៌មាន] កាលពីល្ងាចម្សិលមិញ វេលាម៉ោងប្រហែល ៨ យប់ មានគ្រោះអគ្គិភ័យធំមួយបានកើតឡើងនៅជាន់ទី ៣ នៃអាផាតមិនមួយកន្លែង។ អគ្គិភ័យនេះត្រូវបានគេសង្ស័យថាបានចាប់ផ្តើមឡើងដោយសារការធ្វេសប្រហែសបន្តិចបន្តួចរបស់អ្នករស់នៅទីនោះ។ ផ្អែកលើការជួយសង្គ្រោះ និងការពន្លត់ភ្លើងទាន់ពេលពីសំណាក់ក្រុមពន្លត់អគ្គិភ័យ គ្មានមនុស្សរងគ្រោះថ្នាក់ដល់ជីវិតឡើយ ប៉ុន្តែមានការខូចខាតទ្រព្យសម្បត្តិដោយសារផ្សែងហុយខ្លះៗ។\n\nតើអ្វីជាមូលហេតុចម្បងនៃអគ្គិភ័យនេះ?",
+                options: [
+                    { ko: "아파트 주민의 부주의로 인해", kh: "ដោយសារភាពធ្វេសប្រហែសរបស់អ្នករស់នៅក្នុងអាផាតមិន (Resident's carelessness)" },
+                    { ko: "갑작스러운 지진으로 인해", kh: "ដោយសារការរញ្ជួយដីភ្លាមៗ" },
+                    { ko: "소방관의 진압 실수 때문에", kh: "ដោយសារតែកំហុសក្នុងការជួយសង្គ្រោះរបស់ក្រុមពន្លត់អគ្គិភ័យ" },
+                    { ko: "전기 누전 사고로 인해", kh: "ដោយសារតែបញ្ហាឆ្លងចរន្តអគ្គិភ័យ" }
+                ],
+                answerIndex: 0,
+                explanation: "អត្ថបទបានសរសេរយ៉ាងច្បាស់ថា៖ '주민의 사소한 부주의로 인해 시작된 것' (ចាប់ផ្តើមឡើងដោយសារភាពធ្វេសប្រហែសរបស់អ្នកភូមិ)។",
+                pronunciation: "អ៊ើ-ជេ អូ-ហ៊ូ យ៉ូ-ដុល-ស៊ី-គ្យង់ ហាន់ អា-ផា-ថឺ សាម-ឈឺង-ងេស៊ើ ថេ-ហ្យង់ ហ្វា-ជែ-កា បាល-ស៊ែង-ហេត-ស៊ុម-នី-ដា...",
+                vocabBreakdown: [
+                    { word: "주민", meaning: "អ្នកភូមិ / អ្នកស្នាក់នៅ" },
+                    { word: "부주의", meaning: "ការធ្វេសប្រហែស / មិនប្រុងប្រយ័ត្ន" },
+                    { word: "인명 피해", meaning: "ជនរងគ្រោះរងរបួស ឬស្លាប់បាត់បង់ជីវិត" }
+                ]
+            },
+            {
+                id: 13,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음 안전 수칙을 읽고 태풍 발생 시 해야 할 행동으로 알맞지 <u>않은</u> 것을 고르십시오.\n\n[태풍 대피 요령]\n1. 외출을 자제하고 가급적 실내에 머무릅니다.\n2. 창문 바깥쪽에 테이프를 붙여 유리창 파손을 예방합니다.\n3. 물에 잠길 위험이 있는 지하 공간에는 들어가지 않습니다.\n4. 태풍이 올 때는 가로등이나 신호등 근처에서 대기합니다.",
+                questionKh: "អានច្បាប់ណែនាំសុវត្ថិភាពខាងក្រោម រួចជ្រើសរើសសកម្មភាពដែល <u>មិនត្រឹមត្រូវ</u> ពេលមានខ្យល់ព្យុះទីហ្វុងកើតឡើង៖\n\n[ការណែនាំសុវត្ថិភាពពេលមានព្យុះទីហ្វុង]\n១. កាត់បន្ថយការចេញទៅក្រៅ ហើយព្យាយាមស្នាក់នៅក្នុងផ្ទះ។\n២. បិទស្កុតនៅខាងក្រៅបង្អួចកញ្ចក់ដើម្បីបង្ការការបែកបាក់។\n៣. ហាមចូលទៅក្នុងកន្លែងក្រោមដីដែលអាចមានហានិភ័យជន់លិចទឹក។\n៤. នៅពេលព្យុះមក ត្រូវទៅឈររង់ចាំនៅក្បែរបង្គោលភ្លើងបំភ្លឺផ្លូវ ឬបង្គោលភ្លើងសញ្ញាចរាចរណ៍។",
+                options: [
+                    { ko: "외출을 하지 않고 집에 있는다.", kh: "មិនចេញទៅក្រៅ ហើយស្នាក់នៅក្នុងផ្ទះ។" },
+                    { ko: "지하 주차장 등 잠길 위험이 있는 곳은 피한다.", kh: "ជៀសវាងកន្លែងលិចទឹកដូចជាចំណតឡានក្រោមដី។" },
+                    { ko: "가로등이나 신호등 근처에서 서 있는다.", kh: "ទៅឈរនៅក្បែរបង្គោលភ្លើងបំភ្លឺផ្លូវ ឬបង្គោលភ្លើងសញ្ញា។ (Incorrect action)" },
+                    { ko: "유리창이 깨지지 않게 예방 조치를 취한다.", kh: "ចាត់វិធានការការពារកុំឱ្យបង្អួចកញ្ចក់បែក។" }
+                ],
+                answerIndex: 2,
+                explanation: "ពេលមានខ្យល់ព្យុះ ឬភ្លៀងខ្លាំង ការឈរនៅក្បែរបង្គោលភ្លើង ឬបង្គោលភ្លើងសញ្ញាមានហានិភ័យខ្ពស់នៃការឆក់ចរន្តអគ្គិសនី ឬបាក់រលំសង្កត់លើ។ ដូច្នេះ ជម្រើសទី ៣ គឺជាសកម្មភាពមិនត្រឹមត្រូវ (알맞지 않은 것)។",
+                pronunciation: "វ៉េ-ឈុល-រឺល ឆា-ជេ-ហា-កូ ខា-គឹប-ចុក ស៊ិល-នេ-អេ ម៉ូ-មុល-រ៉ុប-នី-ដា...",
+                vocabBreakdown: [
+                    { word: "태풍", meaning: "ខ្យល់ព្យុះទីហ្វុង" },
+                    { word: "외출 자제", meaning: "កាត់បន្ថយការចេញក្រៅ" },
+                    { word: "가로등", meaning: "បង្គោលភ្លើងបំភ្លឺផ្លូវ" }
+                ]
+            },
+            {
+                id: 14,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음 대화를 읽고 두 사람이 나눈 이야기와 같은 것을 고르십시오.\n\n가: 흐엉 씨, 무슨 일 있어요? 얼굴이 안 좋아 보여요.\n나: 오늘 지하철에서 내리려고 지갑을 찾았는데 가방 문이 열려 있고 지갑이 없어졌어요. 아무래도 소매치기를 당한 것 같아요.\n가: 아이고, 어떡해요! 얼른 카드 회사에 연락해서 카드 분실 신고부터 하세요. 그리고 112에도 알리시고요.",
+                questionKh: "អានការសន្ទនាខាងក្រោម រួចជ្រើសរើសចម្លើយដែលត្រូវនឹងខ្លឹមសារ៖\n\nក៖ ណែ លោក ហឿង មានរឿងអីមែនទេ? មើលទៅទឹកមុខមិនសូវស្រួលសោះ។\nខ៖ ថ្ងៃនេះពេលបម្រុងនឹងចុះពីរថភ្លើងក្រោមដី ខ្ញុំរកកាបូបលុយស្រាប់តែឃើញកាបូបត្រូវបានគេបើកចោល ហើយកាបូបលុយក៏បាត់ទៅហើយ។ ខ្ញុំគិតថាប្រហែលជាត្រូវបានចោរឆក់ ឬលួចកាត់កាបូបហើយ។\nក៖ អូហូ! ធ្វើម៉េចទៅឥឡូវហ្នឹង! ប្រញាប់ទាក់ទងទៅក្រុមហ៊ុនកាត ដើម្បីរាយការណ៍ពីការបាត់បង់ជាមុនសិនទៅ។ ហើយកុំភ្លេចប្ដឹងទៅលេខ ១១២ ផង។",
+                options: [
+                    { ko: "흐엉 씨는 지갑을 찾기 위해 버스를 다시 탈 것이다.", kh: "លោក ហឿង នឹងជិះឡានក្រុងម្តងទៀតដើម្បីស្វែងរកកាបូបលុយ។" },
+                    { ko: "흐엉 씨는 지하철에서 지갑을 잃어버린 피해를 입었다.", kh: "លោក ហឿង បានរងគ្រោះបាត់បង់កាបូបលុយនៅលើរថភ្លើងក្រោមដី។" },
+                    { ko: "가방 안의 카드를 미리 정지시켜서 안전하다.", kh: "កាតនៅក្នុងកាបូបត្រូវបានផ្អាកដំណើរការជាមុនរួចហើយ ទើបមានសុវត្ថិភាព។" },
+                    { ko: "소매치기를 잡아서 지금 경찰서에 같이 가고 있다.", kh: "ចាប់បានចោរលួចហើយ ឥឡូវកំពុងទៅប៉ុស្តិ៍ប៉ូលីសជាមួយគ្នា។" }
+                ],
+                answerIndex: 1,
+                explanation: "흐엉 씨 បានបាត់កាបូបលុយនៅលើរថភ្លើងក្រោមដី (지하철에서 지갑을 잃어버림) ហើយសង្ស័យថាត្រូវចោរលួចកាត់កាបូប (소매치기)។",
+                pronunciation: "ហឿង ស៊ី, មូ-ស៊ុន អ៊ីល អ៊ីត-ស៊ូ-យ៉ូ? អុល-គុល-រី អាន ជូ-អា បូ-យ៉ូ-យ៉ូ...",
+                vocabBreakdown: [
+                    { word: "분실 신고", meaning: "ការរាយការណ៍បាត់បង់" },
+                    { word: "소매치기", meaning: "ចោរលួចកាត់កាបូប" },
+                    { word: "지하철", meaning: "រថភ្លើងក្រោមដី" }
+                ]
+            },
+            {
+                id: 15,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음 글의 제목으로 가장 알맞은 것을 고르십시오.\n\n최근 한국에서는 술을 한 잔이라도 마시고 운전대를 잡으면 강력한 처벌을 받게 됩니다. 음주 운전은 자신뿐만 아니라 다른 사람의 소중한 생명과 재산까지 앗아가는 무서운 범죄입니다. 따라서 술을 마신 후에는 반드시 대리운전을 이용하거나 대중교통을 타고 귀가해야 합니다.",
+                questionKh: "សូមជ្រើសរើសចំណងជើងដែលសាកសមបំផុតសម្រាប់អត្ថបទខាងក្រោម៖\n\nនាពេលថ្មីៗនេះនៅក្នុងប្រទេសកូរ៉េ សូម្បីតែផឹកស្រាតែមួយកែវហើយបើកបរ ក៏នឹងត្រូវទទួលរងការផាកពិន័យ និងទោសទណ្ឌយ៉ាងធ្ងន់ធ្ងរដែរ។ ការបើកបរស្រវឹងមិនត្រឹមតែបង្កគ្រោះថ្នាក់ដល់ខ្លួនឯងប៉ុណ្ណោះទេ ថែមទាំងអាចឆក់យកជីវិត និងទ្រព្យសម្បត្តិដ៏មានតម្លៃរបស់អ្នកដទៃទៀតផង ដែលវាជាបទល្មើសដ៏គួរឱ្យខ្លាចបំផុត។ ដូច្នេះហើយ ក្រោយពេលផឹកស្រា ត្រូវតែហៅសេវាកម្មអ្នកបើកបរជំនួស (대리운전) ឬជិះមធ្យោបាយធ្វើដំណើរសាធារណៈទៅផ្ទះវិញ។",
+                options: [
+                    { ko: "안전한 대중교통 이용 안내", kh: "ការណែនាំពីការប្រើប្រាស់មធ្យោបាយធ្វើដំណើរសាធារណៈប្រកបដោយសុវត្ថិភាព" },
+                    { ko: "음주 운전의 위험성과 강력한 예방", kh: "គ្រោះថ្នាក់នៃការបើកបរស្រវឹង និងការបង្ការដ៏តឹងរឹង (Drunk driving risks)" },
+                    { ko: "대리운전 비용 할인 혜택", kh: "អត្ថប្រយោជន៍នៃការបញ្ចុះតម្លៃសេវាអ្នកបើកបរជំនួស" },
+                    { ko: "한국의 전통 술 문화 소개", kh: "ការណែនាំពីវប្បធម៌ស្រាប្រពៃណីរបស់កូរ៉េ" }
+                ],
+                answerIndex: 1,
+                explanation: "អត្ថបទនេះសង្កត់ធ្ងន់លើបញ្ហាគ្រោះថ្នាក់ និងផលវិបាកនៃការបើកបរស្រវឹង (음주 운전) ព្រមទាំងទាមទារឱ្យមានការទប់ស្កាត់ និងការហៅអ្នកបើកបរជំនួស។",
+                pronunciation: "ឆ្វេ-គឹន ហាន-គុក-គេ-ស៊ើ ស៊ុល-រឺល ហាន ចាន-អ៊ី-រ៉ា-ដូ ម៉ា-ស៊ី-កូ អ៊ុន-ចន់-តេ-រឺល ឆាប់-អ៊ឺ-ម្យន់...",
+                vocabBreakdown: [
+                    { word: "음주 운전", meaning: "ការបើកបរក្នុងស្ថានភាពស្រវឹង" },
+                    { word: "대리운전", meaning: "សេវាកម្មជួលអ្នកបើកបរជំនួស" },
+                    { word: "처벌", meaning: "ការដាក់ទណ្ឌកម្ម / ទោសទណ្ឌ" }
+                ]
+            },
+            {
+                id: 16,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음 글을 읽고 내용과 일치하는 것을 고르십시오.\n\n겨울철이 되면 눈이 내린 뒤 얼어붙어 생긴 빙판길이 많아집니다. 이러한 빙판길에서는 보행자가 미끄러져 뼈가 부러지거나 다치는 낙상 사고가 자주 일어납니다. 빙판길 사고를 예방하기 위해서는 외출할 때 굽이 낮고 미끄러지지 않는 신발을 신고, 주머니에 손을 넣고 걷지 말아야 합니다. 또한 평소보다 보폭을 좁혀서 천천히 걷는 것이 좋습니다.",
+                questionKh: "អានអត្ថបទខាងក្រោម រួចជ្រើសរើសចម្លើយដែលត្រូវនឹងសាច់រឿង៖\n\nនៅពេលរដូវរងាមកដល់ ទឹកកកកកកុញនៅលើផ្លូវបន្ទាប់ពីព្រិលធ្លាក់ បង្កើតជាផ្លូវកកដ៏រអិលជាច្រើន។ នៅលើផ្លូវរអិលបែបនេះ ថ្មើរជើងច្រើនតែជួបគ្រោះថ្នាក់ដួល (낙상 사고) បណ្តាលឱ្យបាក់ឆ្អឹង ឬរងរបួស។ ដើម្បីបង្ការគ្រោះថ្នាក់លើផ្លូវរអិល នៅពេលចេញក្រៅត្រូវពាក់ស្បែកជើងដែលគ្មានកែង និងមិនងាយរអិល ហើយមិនត្រូវដាក់ដៃក្នុងហោប៉ៅដើរនោះទេ។ លើសពីនេះ គួរតែដើរមួយៗយឺតៗដោយបង្រួញជំហានដើរឱ្យខ្លីជាងធម្មតា។",
+                options: [
+                    { ko: "겨울철에는 보폭을 최대한 넓게 해서 걸어야 안전하다.", kh: "ក្នុងរដូវរងា ត្រូវដើរឈានជំហានឱ្យវែងតាមដែលអាចធ្វើទៅបានទើបមានសុវត្ថិភាព។" },
+                    { ko: "주머니에 손을 넣고 걸으면 빙판길에서 덜 다친다.", kh: "ការដាក់ដៃក្នុងហោប៉ៅដើរជួយកាត់បន្ថយការរងរបួសពេលដួលលើផ្លូវរអិល។" },
+                    { ko: "굽이 높고 예쁜 구두를 신고 나가면 잘 넘어지지 않는다.", kh: "ពាក់ស្បែកជើងកែងខ្ពស់ និងស្រស់ស្អាតចេញក្រៅនឹងមិនងាយដួលឡើយ។" },
+                    { ko: "빙판길에서는 굽이 낮고 미끄럼 방지가 된 신발을 신는 것이 좋다.", kh: "នៅលើផ្លូវទឹកកកកក គួរតែពាក់ស្បែកជើងដែលគ្មានកែង និងមានបាតទប់លំនឹងមិនឱ្យរអិល។ (Correct option)" }
+                ],
+                answerIndex: 3,
+                explanation: "អត្ថបទណែនាំឱ្យពាក់ស្បែកជើងគ្មានកែង និងមិនងាយរអិល (굽이 낮고 미끄러지지 않는 신발) ដើម្បីការពារការដួល។",
+                pronunciation: "ខ្យូ-អ៊ុល-ឆុល-រី ទ្វេ-ម្យន់ នូន-នី នេ-រិន ទ្វី អរ-អើ-បុទ-ថើ ស៊ែង-គិន ភីង-ផាន់-គីល-រី ម៉ា-ណា-ជីម-នី-ដា...",
+                vocabBreakdown: [
+                    { word: "빙판길", meaning: "ផ្លូវកកទឹកកករអិល" },
+                    { word: "낙상 사고", meaning: "គ្រោះថ្នាក់ដួលរអិល" },
+                    { word: "미끄러지다", meaning: "រអិល" }
+                ]
+            },
+            {
+                id: 17,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음은 회사 사내 게시판의 공지사항입니다. 이 공지의 주제로 알맞은 것을 고르십시오.\n\n[안내] 우리 회사 본사 건물에서는 오는 금요일 오후 2시부터 1시간 동안 소방 대피 훈련을 실시합니다. 건물 내부의 화재 감지기 작동 및 대피 유도 통제에 따라 직원 여러분께서는 비상계단을 이용해 신속히 건물 밖 주차장으로 대피해 주시기 바랍니다. 훈련 중에는 엘리베이터 작동이 중단되오니 착오 없으시길 바랍니다.",
+                questionKh: "ខាងក្រោមនេះគឺជាសេចក្តីជូនដំណឹងនៅលើក្តារព័ត៌មានរបស់ក្រុមហ៊ុន។ សូមជ្រើសរើសប្រធានបទដែលត្រឹមត្រូវនៃសេចក្តីជូនដំណឹងនេះ៖\n\n[សេចក្តីជូនដំណឹង] អគារការិយាល័យកណ្តាលរបស់ក្រុមហ៊ុនយើង នឹងធ្វើការហ្វឹកហាត់ជម្លៀសខ្លួនចេញពីអគ្គិភ័យ (소방 대피 훈련) នៅថ្ងៃសុក្រខាងមុខនេះ ចាប់ពីម៉ោង ២ រសៀល រយៈពេល ១ ម៉ោង។ យោងតាមការដំណើរការឧបករណ៍ចាប់ផ្សែង និងការណែនាំអំពីការជម្លៀស សូមបុគ្គលិកទាំងអស់ប្រើប្រាស់ជណ្តើរអាសន្ន ដើម្បីជម្លៀសខ្លួនទៅកាន់ចំណតឡានខាងក្រៅអគារឱ្យបានលឿន។ អំឡុងពេលហ្វឹកហាត់ ជណ្តើរយន្ត (Elevator) នឹងត្រូវផ្អាកដំណើរការ ដូច្នេះសូមកុំឱ្យមានការភាន់ច្រឡំ។",
+                options: [
+                    { ko: "엘리베이터 임시 수리 일정 공지", kh: "ការជូនដំណឹងអំពីកាលវិភាគជួសជុលជណ្តើរយន្តជាបណ្តោះអាសន្ន" },
+                    { ko: "화재 예방을 위한 소방 대피 훈련 안내", kh: "ការណែនាំពីការហ្វឹកហាត់ជម្លៀសខ្លួនការពារអគ្គិភ័យ (Fire drill announcement)" },
+                    { ko: "주차장 전면 통제 및 청소 일정", kh: "ការគ្រប់គ្រងចំណតឡាន និងកាលវិភាគសម្អាតទូទៅ" },
+                    { ko: "본사 건물 이전 및 근무 장소 변경", kh: "ការផ្លាស់ប្តូរទីតាំងអគារការិយាល័យកណ្តាល និងកន្លែងធ្វើការ" }
+                ],
+                answerIndex: 1,
+                explanation: "អត្ថបទនិយាយអំពី '소방 대피 훈련' (ការហ្វឹកហាត់ជម្លៀសខ្លួនការពារអគ្គិភ័យ) ដែលត្រូវធ្វើឡើងនៅថ្ងៃសុក្រ។",
+                pronunciation: "អ៊ូ-រី ហ្វេ-សា ផុន-សា ខន-មុល-រ៉េ-ស៊ើ អូ-នឺន គឺម-យូ-អ៊ីល អូ-ហ៊ូ ឌូ-ស៊ី-ប៊ូ-ថើ ហាន ស៊ី-កាន ឌុង-អាន...",
+                vocabBreakdown: [
+                    { word: "소방 대피 훈련", meaning: "ការហ្វឹកហាត់ជម្លៀសខ្លួនពេលមានអគ្គិភ័យ" },
+                    { word: "비상계단", meaning: "ជណ្តើរអាសន្ន / ជណ្តើរជម្លៀសខ្លួន" },
+                    { word: "중단되다", meaning: "ត្រូវបានផ្អាក / បញ្ឈប់ដំណើរការ" }
+                ]
+            },
+            {
+                id: 18,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음 뉴스를 읽고 내용과 일치하지 <u>않는</u> 것을 고르십시오.\n\n강원도 지역에 밤새 50cm가 넘는 폭설이 내렸습니다. 이로 인해 비닐하우스와 가축 사육 시설 등 10여 곳이 붕괴되는 재산 피해를 입었습니다. 도로 곳곳이 눈으로 덮여 버스 운행이 중단되었으며, 다행히 미리 대피한 덕분에 아직 인명 피해는 신고되지 않았습니다. 기상청은 오늘 오후까지 눈이 계속될 것으로 예상하고 있습니다.",
+                questionKh: "អានព័ត៌មានខាងក្រោម រួចជ្រើសរើសចម្លើយដែល <u>មិនត្រូវ</u> នឹងខ្លឹមសារអត្ថបទ៖\n\nនៅតំបន់ Gangwon-do មានធ្លាក់ព្រិលយ៉ាងខ្លាំងលើសពី ៥០ សង់ទីម៉ែត្រពេញមួយយប់។ ដោយសារហេតុការណ៍នេះ បង្កឱ្យមានការបាក់ស្រុតផ្ទះកញ្ចក់ប្លាស្ទិក (비닐하우스) និងកសិដ្ឋានចិញ្ចឹមសត្វប្រមាណជាង ១០ កន្លែង រងការខូចខាតទ្រព្យសម្បត្តិ។ ផ្លូវថ្នល់ជាច្រើនត្រូវបានគ្របដណ្តប់ទៅដោយព្រិល ធ្វើឱ្យឡានក្រុងត្រូវផ្អាកដំណើរការ។ សំណាងល្អ ដោយសារតែមានការជម្លៀសខ្លួនជាមុន ទើបមកទល់ពេលនេះមិនទាន់មានរបាយការណ៍មនុស្សរងគ្រោះថ្នាក់ដល់ជីវិតនៅឡើយទេ។ នាយកដ្ឋានឧតុនិយមបានព្យាករណ៍ថា ព្រិលនឹងបន្តធ្លាក់រហូតដល់រសៀលថ្ងៃនេះ។",
+                options: [
+                    { ko: "밤새 내린 폭설로 인해 가축 사육 시설이 무너졌다.", kh: "កសិដ្ឋានចិញ្ចឹមសត្វបានបាក់ស្រុតដោយសារព្រិលធ្លាក់ខ្លាំងពេញមួយយប់។" },
+                    { ko: "많은 눈으로 인해 도로교통이 정상적으로 운행되고 있다.", kh: "ដោយសារតែមានព្រិលច្រើន ធ្វើឱ្យចរាចរណ៍ផ្លូវថ្នល់ដំណើរការជាធម្មតា។ (Incorrect statement)" },
+                    { ko: "다행히 현재까지는 다치거나 사망한 인명 피해가 없다.", kh: "សំណាងល្អ មកទល់ពេលនេះមិនទាន់មានមនុស្សរងរបួស ឬស្លាប់បាត់បង់ជីវិតឡើយ។" },
+                    { ko: "오늘 오후까지도 눈이 더 내릴 것으로 보인다.", kh: "ព្រិលនឹងត្រូវបានរំពឹងថានឹងបន្តធ្លាក់បន្ថែមទៀតរហូតដល់រសៀលថ្ងៃនេះ។" }
+                ],
+                answerIndex: 1,
+                explanation: "អត្ថបទបញ្ជាក់ថា '도로 곳곳이 눈으로 덮여 버스 운행이 중단되었다' (ផ្លូវត្រូវបានគ្របដណ្តប់ដោយព្រិល ឡានក្រុងផ្អាកដំណើរការ) ដូចនេះការនិយាយថាចរាចរណ៍ដំណើរការជាធម្មតា (정상적으로 운행) គឺជាព័ត៌មានខុស (일치하지 않는 것)។",
+                pronunciation: "ខាង-វ៉ន-ដូ ជី-យ៉ុក-គេ ផាម-សែ អូ-ស៊ីប-សេន-ឈី-មី-ថើ-កា ណំ-នឺន ផុក-ស៊ល-ឡូ... ",
+                vocabBreakdown: [
+                    { word: "폭설", meaning: "ការធ្លាក់ព្រិលខ្លាំង" },
+                    { word: "붕괴되다", meaning: "បាក់ស្រុត / រលំ" },
+                    { word: "운행이 중단되다", meaning: "ការផ្អាកដំណើរការធ្វើដំណើរ" }
+                ]
+            },
+            {
+                id: 19,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음 대화를 읽고 괄호 안에 들어갈 가장 알맞은 단어를 고르십시오.\n\n가: 어제 운전하고 가다가 신호 대기 중이던 앞 차와 살짝 부딪히는 (      ) 사고가 났어요.\n나: 아이고, 많이 안 다쳐서 다행이네요. 사고 처리는 잘 해결하셨어요?\n가: 네, 다행히 차만 조금 긁혀서 서로 연락처를 주고받고 보험 회사에 연락해서 처리했어요.",
+                questionKh: "អានការសន្ទនាខាងក្រោម រួចជ្រើសរើសពាក្យដែលត្រឹមត្រូវបំផុតដើម្បីបំពេញក្នុងចន្លោះ៖\n\nក៖ កាលពីម្សិលមិញពេលកំពុងបើកបរ ខ្ញុំបានប៉ះទង្គិចបន្តិចបន្តួចជាមួយឡានខាងមុខដែលកំពុងឈប់រង់ចាំភ្លើងសញ្ញា បង្កជាគ្រោះថ្នាក់ ________ សើៗ។\nខ៖ អូហូ! សំណាងហើយដែលមិនមានរងរបួសធ្ងន់ធ្ងរ។ តើការដោះស្រាយគ្រោះថ្នាក់ចរាចរណ៍នោះបានរលូនទេ?\nក៖ បាទ សំណាងល្អគ្រាន់តែឆ្កូតឡានបន្តិចបន្តួច ក៏បានដូរលេខទូរស័ព្ទគ្នាទៅវិញទៅមក ហើយទាក់ទងទៅក្រុមហ៊ុនធានារ៉ាប់រងដោះស្រាយរួចរាល់ហើយ។",
+                options: [
+                    { ko: "접촉", kh: "ការប៉ះទង្គិចឡានតិចតួច / ឆ្កូតគ្នា (Fender bender / 접촉 사고)" },
+                    { ko: "추돌", kh: "ការបុកពីក្រោយយ៉ាងខ្លាំង" },
+                    { ko: "음주", kh: "ការបើកបរស្រវឹង" },
+                    { ko: "신호", kh: "ភ្លើងសញ្ញាចរាចរណ៍" }
+                ],
+                answerIndex: 0,
+                explanation: "ការប៉ះទង្គិចរវាងឡាននិងឡានបន្តិចបន្តួច (살짝 부딪히거나 긁히는 것) ហៅថា '접촉 사고' (Minor Collision / Fender bender)។",
+                pronunciation: "អ៊ើ-ជេ អ៊ុន-ចន់-ហា-កូ ខា-ដា-កា ស៊ីន-ហូ ទេ-គី ជុង-អ៊ី-ទន់ អាប់ ឆា-វ៉ា សាល-ចាក់ ពូ-ឌី-ឈី-នឺន ឆប់-ឆុក សា-គូ-កា ណាត់-សូ-យ៉ូ។",
+                vocabBreakdown: [
+                    { word: "접촉 사고", meaning: "គ្រោះថ្នាក់ប៉ះទង្គិចគ្នាស្រាលៗ / ឆ្កូតឡាន" },
+                    { word: "신호 대기", meaning: "ការឈប់រង់ចាំភ្លើងសញ្ញា" },
+                    { word: "보험 회사", meaning: "ក្រុមហ៊ុនធានារ៉ាប់រង" }
+                ]
+            },
+            {
+                id: 20,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음 중 안전한 운전을 위해 피해야 할 행동은 무엇입니까?",
+                questionKh: "តើសកម្មភាពមួយណាដែលត្រូវ <span class='text-red-500 font-bold'>ជៀសវាង</span> ដើម្បីធានាសុវត្ថិភាពក្នុងការបើកបរ?",
+                options: [
+                    { ko: "규정 속도를 준수하고 신호를 잘 지킨다.", kh: "គោរពល្បឿնកំណត់ និងគោរពភ្លើងសញ្ញាចរាចរណ៍បានល្អ។" },
+                    { ko: "운전 중에 급하게 문자 메시지를 확인하고 보낸다.", kh: "ឆែកមើល និងផ្ញើសារទូរស័ព្ទជាប្រញាប់ពេលកំពុងបើកបរ។ (Avoid Action)" },
+                    { ko: "졸음이 올 때는 졸음쉼터나 휴게소에서 충분히 쉰다.", kh: "នៅពេលងងុយដេក ត្រូវសម្រាកឱ្យបានគ្រប់គ្រាន់នៅកន្លែងសម្រាកងងុយគេង ឬស្ថានីយ៍សម្រាក។" },
+                    { ko: "기상 상태가 좋지 않을 때는 평소보다 감속 운전을 한다.", kh: "នៅពេលស្ថានភាពអាកាសធាតុមិនល្អ ត្រូវបន្ថយល្បឿនបើកបរឱ្យយឺតជាងធម្មតា។" }
+                ],
+                answerIndex: 1,
+                explanation: "ការប្រើប្រាស់ ឬឆែកសារទូរស័ព្ទដៃពេលកំពុងបើកបរ (운전 중 문자 메시지 확인) ងាយនឹងបង្កគ្រោះថ្នាក់ខ្លាំងណាស់ ដូច្នេះត្រូវតែជៀសវាងជាដាច់ខាត។",
+                pronunciation: "អ៊ុន-ចន់ ជុង-អេ មុន-ចា មេ-ស៊ី-ជី-រឺល ហ្វាក់-អ៊ីន-ហា-កូ បូ-ណេន-ដា។",
+                vocabBreakdown: [
+                    { word: "규정 속도", meaning: "ល្បឿនកំណត់តាមច្បាប់" },
+                    { word: "한눈을 팔다", meaning: "រំភើបអារម្មណ៍ទៅផ្សេង / មិនផ្តោតអារម្មណ៍" },
+                    { word: "졸음쉼터", meaning: "កន្លែងឈប់សម្រាកពេលងងុយគេង (លើផ្លូវល្បឿនលឿន)" }
+                ]
+            },
+            {
+                id: 21,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음 글을 읽고 지진 발생 시 행동 요령으로 알맞지 <u>않은</u> 것을 고르십시오.\n\n[지진 대피 요령]\n갑자기 땅이 흔들리는 지진이 발생하면 먼저 테이블 아래로 들어가 몸을 보호하고 머리를 지켜야 합니다. 흔들림이 멈추면 화재 예방을 위해 가스 밸브를 잠그고 전기를 차단합니다. 문이 뒤틀려 갇힐 수 있으므로 출입문을 열어 출구를 확보한 뒤 넓은 공터나 공원으로 계단을 이용해 대피해야 합니다. 이때 엘리베이터는 절대 탑승하지 마십시오.",
+                questionKh: "អានអត្ថបទខាងក្រោម រួចជ្រើសរើសសកម្មភាពដែល <u>មិនត្រឹមត្រូវ</u> ពេលមានការរញ្ជួយដីកើតឡើង៖\n\n[សកម្មភាពពេលមានការរញ្ជួយដី]\nនៅពេលមានការរញ្ជួយដីកើតឡើងភ្លាមៗ ដំបូងត្រូវចូលទៅក្រោមតុដើម្បីការពាររាងកាយ និងក្បាល។ នៅពេលរញ្ជួយដីឈប់ ដើម្បីការពារអគ្គិភ័យ ត្រូវចាក់សោរវ៉ានហ្គាស និងផ្តាច់ចរន្តអគ្គិសនី។ ដោយសារទ្វារអាចនឹងវៀចវេរធ្វើឱ្យយើងជាប់គាំងខាងក្នុង ត្រូវបើកទ្វារធំទុកជាមុនដើម្បីធានាផ្លូវចេញ រួចរត់ទៅកាន់កន្លែងវាលទំនេរ ឬឧទ្យានធំដោយប្រើប្រាស់ជណ្តើរជើង។ អំឡុងពេលនោះ ហាមជិះជណ្តើរយន្តដាច់ខាត។",
+                options: [
+                    { ko: "엘리베이터를 타고 신속히 아래로 내려간다.", kh: "ជិះជណ្តើរយន្ត (Elevator) ដើម្បីចុះទៅខាងក្រោមឱ្យបានលឿន។ (Incorrect Action)" },
+                    { ko: "테이블 밑으로 들어가 머리와 몸을 보호한다.", kh: "ចូលទៅក្រោមតុដើម្បីការពារក្បាល និងរាងកាយ។" },
+                    { ko: "흔들림이 멈춘 후 가스 밸브를 잠근다.", kh: "បន្ទាប់ពីការរញ្ជួយដីឈប់ ត្រូវបិទវ៉ានហ្គាស។" },
+                    { ko: "문을 열어 놓아 밖으로 나갈 출구를 확보한다.", kh: "បើកទ្វារចោលដើម្បីធានាច្រកចេញទៅក្រៅ។" }
+                ],
+                answerIndex: 0,
+                explanation: "ពេលរញ្ជួយដី ជណ្តើរយន្តអាចនឹងគាំង ឬដាច់ចរន្តអគ្គិសនី ធ្វើឱ្យយើងជាប់គាំងខាងក្នុង ដូច្នេះហាមប្រើប្រាស់ជណ្តើរយន្តដាច់ខាត (절대 탑승 금지)។ ជម្រើសទី ១ គឺជាសកម្មភាពមិនត្រឹមត្រូវ។",
+                pronunciation: "ឈី-ជីន បាល-ស៊ែង ស៊ី ថេ-ភី យូ-រ្យង់-អ៊ឺ-រ៉ូ អាល-ម៉ាត់-ជី អា-នឺន ខត...",
+                vocabBreakdown: [
+                    { word: "지진", meaning: "ការរញ្ជួយដី" },
+                    { word: "출구 확보", meaning: "ការធានាច្រកចេញ" },
+                    { word: "탑승 금지", meaning: "ការហាមប្រាមឡើងជិះ" }
+                ]
+            },
+            {
+                id: 22,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음 뉴스를 읽고 질문에 답하십시오.\n\n주말 동안 설악산에서 등산을 하던 중 길을 잃은 등산객 2명이 무사히 구조되었습니다. 이들은 기상 악화로 인해 산 속에서 길을 잃고 ________ 되었으나, 119 구조대원들의 수색 작업 끝에 15시간 만에 발견되어 가족의 품으로 돌아갔습니다. 다행히 생명에는 지장이 없는 상태입니다.",
+                questionKh: "អានព័ត៌មានខាងក្រោម រួចឆ្លើយសំណួរ៖\n\nអំឡុងពេលចុងសប្តាហ៍ មានអ្នកឡើងភ្នំ ២ នាក់ដែលបានបាត់បង់ផ្លូវពេលកំពុងឡើងភ្នំ Seoraksan ត្រូវបានជួយសង្គ្រោះដោយជោគជ័យ។ ពួកគេបានវង្វេងផ្លូវក្នុងព្រៃជ្រៅដោយសារអាកាសធាតុអាក្រក់ ហើយត្រូវបាន ________ ប៉ុន្តែផ្អែកលើការរុករកយ៉ាងសកម្មពីសំណាក់ក្រុមសង្គ្រោះ ១១៩ ពួកគេត្រូវបានរកឃើញបន្ទាប់ពីបាត់ខ្លួនអស់រយៈពេល ១៥ ម៉ោង ហើយបានត្រឡប់ទៅជួបជុំគ្រួសារវិញ។ សំណាងល្អ សុខភាពពួកគេមិនមានគ្រោះថ្នាក់ដល់ជីវិតឡើយ។\n\nតើពាក្យមួយណាដែលសាកសមបំផុតដើម្បីបំពេញក្នុងចន្លោះ?",
+                options: [
+                    { ko: "예방", kh: "ការពារ" },
+                    { ko: "실종", kh: "បាត់ខ្លួន / វង្វេងបាត់ដំណឹង (Missing)" },
+                    { ko: "침수", kh: "ជន់លិច" },
+                    { ko: "과속", kh: "ល្មើសល្បឿន" }
+                ],
+                answerIndex: 1,
+                explanation: "등산객(អ្នកឡើងភ្នំ) វង្វេងផ្លូវនៅក្នុងព្រៃ រកមិនឃើញអស់រយៈពេល ១៥ ម៉ោង ហៅថា '실종되다' (ការវង្វេងបាត់ខ្លួន)។",
+                pronunciation: "ធឹង-សាន-គែក ឌូ ម្យង់-ងី មូ-សា-ហ៊ី គូ-ចូ-ទ្វេ-អត់-ស៊ុម-នី-ដា...",
+                vocabBreakdown: [
+                    { word: "등산객", meaning: "អ្នកឡើងភ្នំ" },
+                    { word: "구조되다", meaning: "ត្រូវបានជួយសង្គ្រោះ" },
+                    { word: "실종", meaning: "ការបាត់ខ្លួន / បាត់ដំណឹង" }
+                ]
+            },
+            {
+                id: 23,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음 글을 읽고 맞지 <u>않는</u> 것을 고르십시오.\n\n가스 누출이나 화재 사고는 언제 어디서나 발생할 수 있습니다. 특히 가정에서는 가스를 사용한 후에 밸브를 잠그는 습관이 중요합니다. 요즘은 가스가 누출되면 자동으로 경보음이 울리거나 밸브가 차단되는 안전장치를 많이 설치합니다. 이 장치 덕분에 가스 폭발과 같은 대형 사고를 예방하는 데 큰 도움이 됩니다.",
+                questionKh: "អានអត្ថបទខាងក្រោម រួចជ្រើសរើសចម្លើយដែល <u>មិនត្រឹមត្រូវ</u>៖\n\nការលេចធ្លាយហ្គាស ឬគ្រោះអគ្គិភ័យអាចកើតឡើងបានគ្រប់ពេល និងគ្រប់ទីកន្លែង។ ជាពិសេសនៅក្នុងផ្ទះ ទម្លាប់បិទវ៉ានហ្គាសក្រោយពេលប្រើប្រាស់រួចគឺមានសារៈសំខាន់ខ្លាំងណាស់។ នាពេលបច្ចុប្បន្ន គេតែងតែតម្លើងឧបករណ៍សុវត្ថិភាពដែលប្រកាសអាសន្នដោយស្វ័យប្រវត្តិ ឬផ្តាច់វ៉ានហ្គាសភ្លាមៗនៅពេលមានការលេចធ្លាយហ្គាសកើតឡើង។ ឧបករណ៍ទាំងនេះជួយបានច្រើនណាស់ក្នុងការការពារគ្រោះថ្នាក់ធំៗដូចជាការផ្ទុះហ្គាសជាដើម។",
+                options: [
+                    { ko: "가정에서 가스 밸브를 잠그는 습관을 가져야 한다.", kh: "ត្រូវតែមានទម្លាប់បិទវ៉ានហ្គាសនៅក្នុងផ្ទះ។" },
+                    { ko: "가스 누출 안전장치는 사고 예방에 도움이 되지 않는다.", kh: "ឧបករណ៍សុវត្ថិភាពការពារការលេចធ្លាយហ្គាសមិនសូវមានប្រយោជន៍ក្នុងការការពារគ្រោះថ្នាក់ឡើយ។ (Incorrect Statement)" },
+                    { ko: "가스 폭발 사고는 대형 사고로 이어질 수 있다.", kh: "គ្រោះថ្នាក់ផ្ទុះហ្គាសអាចនឹងបង្កជាគ្រោះមហន្តរាយធំធេង។" },
+                    { ko: "가스 누출 시 경보음이 울리는 장치가 많이 사용된다.", kh: "ឧបករណ៍ប្រកាសអាសន្នពេលមានលេចធ្លាយហ្គាសត្រូវបានគេប្រើប្រាស់យ៉ាងច្រើន។" }
+                ],
+                answerIndex: 1,
+                explanation: "អត្ថបទបញ្ជាក់ថា 안전장치 (ឧបករណ៍សុវត្ថិភាព) ជួយការពារគ្រោះថ្នាក់ធំៗបានច្រើនណាស់ (예방하는 데 큰 도움이 된다) ដូចនេះការនិយាយថាគ្មានប្រយោជន៍ គឺជាព័ត៌មានខុស។",
+                pronunciation: "ខា-ស៊ឺ នូ-ឈុល-រីណា ហ្វា-ជែ សា-គូ-នឺន អន់-ជេ អរ-ឌី-ស៊ើ-ណា បាល-ស៊ែង-ហាល ស៊ូ...",
+                vocabBreakdown: [
+                    { word: "가스 누출", meaning: "ការលេចធ្លាយហ្គាស" },
+                    { word: "안전장치", meaning: "ឧបករណ៍សុវត្ថិភាព" },
+                    { word: "자동 차단", meaning: "ការបិទ/ផ្តាច់ដោយស្វ័យប្រវត្តិ" }
+                ]
+            },
+            {
+                id: 24,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음 긴급재난문자의 내용으로 알맞은 행동은 무엇입니까?\n\n[긴급재난문자]\n오늘 낮 12시를 기해 대구 지역에 폭염 경보가 발령되었습니다. 주민 여러분께서는 낮 시간대 야외 활동을 최대한 자제해 주시고, 물을 자주 섭취해 건강 관리에 유의하시기 바랍니다. 특히 고령층이나 야외 근로자는 온열질환 예방을 위해 각별히 신경 쓰시기 바랍니다.",
+                questionKh: "តើសកម្មភាពមួយណាដែលត្រឹមត្រូវបំផុតយោងតាមសារប្រកាសអាសន្នគ្រោះមហន្តរាយខាងក្រោម?\n\n[សារអាសន្នគ្រោះមហន្តរាយ]\nគិតចាប់ពីម៉ោង ១២ ថ្ងៃត្រង់នេះ តំបន់ Daegu ត្រូវបានប្រកាសអាសន្នពីការឡើងកំដៅខ្លាំង (폭염 경보)។ សូមប្រជាពលរដ្ឋទាំងអស់កាត់បន្ថយសកម្មភាពនៅខាងក្រៅផ្ទះអំឡុងពេលថ្ងៃត្រង់ ហើយព្យាយាមញ៉ាំទឹកឱ្យបានញឹកញាប់ដើម្បីថែរក្សាសុខភាព។ ជាពិសេស មនុស្សចាស់ជរា ឬអ្នកធ្វើការនៅខាងក្រៅផ្ទះ ត្រូវតែប្រុងប្រយ័ត្នខ្ពស់ដើម្បីបង្ការជំងឺបង្កឡើងដោយសារកម្តៅថ្ងៃខ្លាំង។",
+                options: [
+                    { ko: "더운 낮에 야외 운동을 평소보다 더 많이 한다.", kh: "ធ្វើលំហាត់ប្រាណនៅខាងក្រៅផ្ទះឱ្យបានច្រើនជាងធម្មតាអំឡុងពេលថ្ងៃក្តៅខ្លាំង។" },
+                    { ko: "수분을 자주 섭취하고 야외 활동을 피한다.", kh: "ញ៉ាំទឹកឱ្យបានញឹកញាប់ និងជៀសវាងសកម្មភាពនៅខាងក្រៅផ្ទះ។ (Correct Action)" },
+                    { ko: "폭염 시에는 일부러 차가운 가스 불 앞에 서 있는다.", kh: "នៅពេលក្តៅខ្លាំង ត្រូវទៅឈរនៅមុខភ្លើងចង្ក្រានហ្គាសដើម្បីហាត់កម្តៅខ្លួន។" },
+                    { ko: "야외 근로자는 쉬지 않고 햇빛 아래서 계속 일한다.", kh: "អ្នកធ្វើការងារខាងក្រៅផ្ទះត្រូវធ្វើការបន្តដោយមិនបាច់សម្រាកក្រោមពន្លឺថ្ងៃ។" }
+                ],
+                answerIndex: 1,
+                explanation: "សារដាស់តឿនឱ្យជៀសវាងការចេញក្រៅ (야외 활동 자제) និងញ៉ាំទឹកឱ្យបានញឹកញាប់ (물을 자주 섭취)។",
+                pronunciation: "អូ-នឺល ណាត់ យ៉េ-ឌូ-ស៊ី-រឺល គី-ហេ ថេ-គូ ជី-យ៉ុក-គេ ផុក-យ៉ម គ្យង់-បូ-កា...",
+                vocabBreakdown: [
+                    { word: "폭염 경보", meaning: "ការប្រកាសអាសន្នរលកកម្តៅថ្ងៃខ្លាំង" },
+                    { word: "야외 활동 자제", meaning: "កាត់បន្ថយសកម្មភាពខាងក្រៅផ្ទះ" },
+                    { word: "고령층", meaning: "ក្រុមមនុស្សវ័យចាស់ / ជរា" }
+                ]
+            },
+            {
+                id: 25,
+                section: "ការអានយល់ន័យ",
+                questionKo: "다음 뉴스의 제목으로 가장 알맞은 것을 고르십시오.\n\n어제 밤 서울의 한 금은방에 강도가 들어와 귀금속을 훔쳐 달아났습니다. 주인은 즉시 '도둑이야!'라고 소리쳤고, 근처를 지나던 용감한 시민 세 명이 도망가던 강도의 앞을 가로막아 몸싸움 끝에 그를 붙잡았습니다. 시민들은 강도를 곧바로 출동한 경찰에 인계했습니다. 경찰은 용감한 시민들에게 감사장을 전달할 예정입니다.",
+                questionKh: "សូមជ្រើសរើសចំណងជើងដែលសាកសមបំផុតសម្រាប់ព័ត៌មានខាងក្រោម៖\n\nកាលពីយប់មិញ មានចោរប្លន់ម្នាក់បានចូលប្លន់ហាងមាសមួយកន្លែងនៅទីក្រុងសេអ៊ូល ដោយលួចយកគ្រឿងអលង្ការហើយព្យាយាមរត់គេចខ្លួន។ ម្ចាស់ហាងភ្លាមៗនោះបានស្រែកខ្លាំងៗថា 'ចោរៗ!' ហើយពលរដ្ឋក្លាហាន ៣ នាក់ដែលកំពុងដើរកាត់នោះ បានរត់ទៅស្ទាក់ផ្លូវចោរប្លន់ ហើយបានចាប់ចោរនោះបានសម្រេចបន្ទាប់ពីការប្រទាញប្រទង់គ្នា។ ពលរដ្ឋទាំងនោះបានប្រគល់ខ្លួនចោរទៅឱ្យប៉ូលីសដែលមកដល់ភ្លាមៗ។ ប៉ូលីសគ្រោងនឹងផ្តល់ប័ណ្ណសរសើរថ្លែងអំណរគុណដល់ពលរដ្ឋក្លាហានទាំងនោះ។",
+                options: [
+                    { ko: "금은방 주인의 재산 관리 방법", kh: "វិធីសាស្រ្តគ្រប់គ្រងទ្រព្យសម្បត្តិរបស់ម្ចាស់ហាងមាស" },
+                    { ko: "도망치던 강도를 붙잡은 용감한 시민들", kh: "ពលរដ្ឋក្លាហានដែលបានស្ទាក់ចាប់ចោរប្លន់ដែលកំពុងរត់គេចខ្លួន (Correct Title)" },
+                    { ko: "아파트 화재 현장에서 탈출한 주인", kh: "ម្ចាស់ផ្ទះដែលបានរត់គេចខ្លួនចេញពីអគ្គិភ័យក្នុងអាផាតមិន" },
+                    { ko: "경찰서 내부의 보안 장치 고장 사고", kh: "គ្រោះថ្នាក់ខូចប្រព័ន្ធសុវត្ថិភាពនៅក្នុងប៉ុស្តិ៍ប៉ូលីស" }
+                ],
+                answerIndex: 1,
+                explanation: " ព័ត៌មាននេះនិយាយអំពីពលរដ្ឋក្លាហាន (용감한 시민들) ដែលបានជួយស្ទាក់ចាប់ចោរប្លន់ (강도를 붙잡음) ទើបចំណងជើងទី ២ ត្រឹមត្រូវបំផុត។",
+                pronunciation: "អ៊ើ-ជេ ផាម ស៊ើ-អ៊ុល-រ៉េ ហាន់ គឺម-អ៊ុន-បាំង-ងេ ខាំង-ដូ-កា ធឺ-រ៉ូ-វ៉ា...",
+                vocabBreakdown: [
+                    { word: "강도", meaning: "ចោរប្លន់" },
+                    { word: "용감한 시민", meaning: "ពលរដ្ឋក្លាហាន" },
+                    { word: "붙잡다", meaning: "ចាប់ខ្លួន / ឃាត់ខ្លួន" }
+                ]
+            },
+            {
+                id: 26,
+                section: "វប្បធម៌ និងចំណេះដឹងសង្គម",
+                questionKo: "한국에서 불이 나거나 응급 환자가 발생했을 때 신고해야 하는 긴급 전화번호는 몇 번입니까?",
+                questionKh: "នៅក្នុងប្រទេសកូរ៉េ តើលេខទូរស័ព្ទអាសន្នមួយណាដែលត្រូវហៅរាយការណ៍នៅពេលមានភ្លើងឆេះ ឬមានអ្នកជំងឺសង្គ្រោះបន្ទាន់?",
+                options: [
+                    { ko: "112", kh: "១១២ (រាយការណ៍បទល្មើសប៉ូលីស)" },
+                    { ko: "119", kh: "១១៩ (អគ្គិភ័យ សង្គ្រោះបន្ទាន់ និងគ្រោះមហន្តរាយ)" },
+                    { ko: "1345", kh: "១៣៤៥ (មជ្ឈមណ្ឌលព័ត៌មានជនបរទេស)" },
+                    { ko: "110", kh: "១១០ (មជ្ឈមណ្ឌលរាយការណ៍រដ្ឋបាល)" }
+                ],
+                answerIndex: 1,
+                explanation: "លេខ ១១៩ គឺជាលេខទូរស័ព្ទសម្រាប់រាយការណ៍អគ្គិភ័យ (불이 났을 때) និងហៅឡានសង្គ្រោះបន្ទាន់ (응급 환자) នៅកូរ៉េ។",
+                pronunciation: "ហាន-គុក-គេ-ស៊ើ ប៊ុល-រី ណា-គី-ណា អ៊ឹង-គឹប ហ្វាន់-ចា-កា បាល-ស៊ែង-ហេត-ស៊ុល តេ...",
+                vocabBreakdown: [
+                    { word: "불이 나다", meaning: "មានភ្លើងឆេះ" },
+                    { word: "응급 환자", meaning: "អ្នកជំងឺសង្គ្រោះបន្ទាន់" },
+                    { word: "신고", meaning: "ការប្តឹង / ការរាយការណ៍" }
+                ]
+            },
+            {
+                id: 27,
+                section: "វប្បធម៌ និងចំណេះដឹងសង្គម",
+                questionKo: "한국에서 소매치기, 사기, 도난 등 범죄가 발생했을 때 경찰에 신고하기 위한 전화번호는 몇 번입니까?",
+                questionKh: "នៅក្នុងប្រទេសកូរ៉េ តើលេខទូរស័ព្ទអាសន្នមួយណាដែលត្រូវហៅទៅកាន់ប៉ូលីសនៅពេលមានបទល្មើសកើតឡើងដូចជា ចោរលួចកាត់កាបូប អំពើឆបោក ឬអំពើចោរកម្ម?",
+                options: [
+                    { ko: "119", kh: "១១៩" },
+                    { ko: "112", kh: "១១២ (រាយការណ៍បទល្មើសប៉ូលីស)" },
+                    { ko: "1339", kh: "១៣៣៩ (រាយការណ៍ជំងឺឆ្លង/វេជ្ជសាស្ត្រ)" },
+                    { ko: "120", kh: "១២០ (សេវាព័ត៌មានទូទៅដាកូ)" }
+                ],
+                answerIndex: 1,
+                explanation: "លេខ ១១២ គឺជាលេខទូរស័ព្ទរបស់ប៉ូលីសសម្រាប់រាយការណ៍រាល់បទល្មើសច្បាប់ និងអំពើចោរកម្មផ្សេងៗ។",
+                pronunciation: "ហាន-គុក-គេ-ស៊ើ សូ-ម៉េ-ឈី-គី, សា-គី, ថូ-ណាន ឌឹង បំ-ជែ-កា បាល-ស៊ែង-ហេត-ស៊ុល តេ...",
+                vocabBreakdown: [
+                    { word: "범죄", meaning: "បទល្មើស / ឧក្រិដ្ឋកម្ម" },
+                    { word: "도난", meaning: "អំពើចោរកម្ម" },
+                    { word: "신고", meaning: "ការប្តឹង / ការរាយការណ៍" }
+                ]
+            },
+            {
+                id: 28,
+                section: "វប្បធម៌ និងចំណេះដឹងសង្គម",
+                questionKo: "재난정보와 응급상황 시 대처 요령을 제공하며 외국어로도 재난문자를 지원하는 한국 정부의 대표 안전 애플리케이션은 무엇입니까?",
+                questionKh: "តើកម្មវិធីទូរស័ព្ទដៃផ្លូវការរបស់រដ្ឋាភិបាលកូរ៉េមួយណា ដែលផ្តល់ព័ត៌មានអំពីគ្រោះមហន្តរាយ ណែនាំវិធីដោះស្រាយក្នុងស្ថានភាពអាសន្ន និងគាំទ្រការផ្ញើសារប្រកាសអាសន្នជាភាសាបរទេសផងដែរ?",
+                options: [
+                    { ko: "안전디딤돌 (Emergency Ready App)", kh: "안전디딤돌 (Anjeon Didimdol - កម្មវិធីត្រៀមខ្លួនអាសន្ន)" },
+                    { ko: "워크넷 (Worknet)", kh: "워크넷 (គេហទំព័រស្វែងរកការងារ)" },
+                    { ko: "하이코리아 (Hi Korea)", kh: "하이코리아 (គេហទំព័រអន្តោប្រវេសន៍)" },
+                    { ko: "정부24 (Gov24)", kh: "정부24 (សេវាឯកសាររដ្ឋបាល)" }
+                ],
+                answerIndex: 0,
+                explanation: "កម្មវិធី '안전디딤돌' (Emergency Ready App) គឺជាកម្មវិធីផ្លូវការរបស់រដ្ឋាភិបាលកូរ៉េ ផ្តល់ព័ត៌មានអំពីអាកាសធាតុ គ្រោះមហន្តរាយ និងទីតាំងជម្លៀសខ្លួនក្នុងទម្រង់ពហុភាសា។",
+                pronunciation: "ជែ-ណាន-ជុង-បូ-វ៉ា អ៊ឹង-គឹប-សាំង-ហ្វាំង ស៊ី ធេ-ឆ្យើ យូ-រ្យង់-អ៊ឺល ជេ-គុង-ហា-ម្យើ...",
+                vocabBreakdown: [
+                    { word: "재난정보", meaning: "ព័ត៌មានគ្រោះមហន្តរាយ" },
+                    { word: "외국어 지원", meaning: "ការគាំទ្រភាសាបរទេស" },
+                    { word: "애플리케이션", meaning: "កម្មវិធីទូរស័ព្ទ (App)" }
+                ]
+            },
+            {
+                id: 29,
+                section: "វប្បធម៌ និងចំណេះដឹងសង្គម",
+                questionKo: "다음 중 주택이나 아파트 등 가정 내 화재 예방을 위해 의무적으로 설치해야 하는 기본 소방 시설 두 가지는 무엇입니까?",
+                questionKh: "តើឧបករណ៍ពន្លត់អគ្គិភ័យមូលដ្ឋានពីរប្រភេទណា ដែលតម្រូវឱ្យតម្លើងជាកាតព្វកិច្ចនៅក្នុងផ្ទះ ឬអាផាតមិន ដើម្បីបង្ការអគ្គិភ័យ?",
+                options: [
+                    { ko: "CCTV와 무선인터넷", kh: "កាមេរ៉ាសុវត្ថិភាព CCTV និងប្រព័ន្ធអ៊ីនធឺណិត" },
+                    { ko: "소화기와 단독경보형 감지기", kh: "ធុងពន្លត់អគ្គិភ័យ (소화기) និងឧបករណ៍ចាប់ផ្សែងប្រកាសអាសន្ន (단독경보형 감지기)" },
+                    { ko: "안전벨트와 방독면", kh: "ខ្សែក្រវ៉ាត់សុវត្ថិភាព និងម៉ាស់ការពារហ្គាសពុល" },
+                    { ko: "스마트 가스계량기와 온도계", kh: "នាឡិកាហ្គាសឆ្លាតវៃ និងឧបករណ៍វាស់កម្តៅ" }
+                ],
+                answerIndex: 1,
+                explanation: "ច្បាប់កូរ៉េតម្រូវឱ្យគ្រប់គ្រួសារតម្លើង '소화기' (ធុងពន្លត់អគ្គិភ័យ) និង '단독경보형 감지기' (ឧបករណ៍ចាប់ផ្សែងប្រកាសអាសន្ន) ដើម្បីដឹងទាន់ពេលពេលមានភ្លើងឆេះ។",
+                pronunciation: "ជូ-ថែក-គី-ណា អា-ផា-ថឺ ឌឹង ខា-ជង់ នេ ហ្វា-ជែ យ៉េ-បាំង-អ៊ឺល វី-ហេ...",
+                vocabBreakdown: [
+                    { word: "의무적 설치", meaning: "ការតម្លើងជាកាតព្វកិច្ច" },
+                    { word: "소화기", meaning: "ធុងពន្លត់អគ្គិភ័យ" },
+                    { word: "단독경보형 감지기", meaning: "ឧបករណ៍ចាប់ផ្សែង/កម្តៅប្រកាសអាសន្ន" }
+                ]
+            },
+            {
+                id: 30,
+                section: "វប្បធម៌ និងចំណេះដឹងសង្គម",
+                questionKo: "한국에서 자동차끼리 가벼운 접촉 사고가 났을 때 가장 먼저 취해야 할 올바른 조치는 무엇입니까?",
+                questionKh: "នៅក្នុងប្រទេសកូរ៉េ នៅពេលមានគ្រោះថ្នាក់ចរាចរណ៍ប៉ះទង្គិចស្រាលៗរវាងឡាននិងឡាន តើវិធានការដំបូងបង្អស់ណាដែលត្រឹមត្រូវដែលត្រូវចាត់ចែង?",
+                options: [
+                    { ko: "차에서 내리지 않고 상대방이 올 때까지 가만히 있는다.", kh: "មិនបាច់ចុះពីលើឡានឡើយ ហើយអង្គុយរង់ចាំទាល់តែភាគីម្ខាងទៀតមកជួប។" },
+                    { ko: "안전한 곳에 차를 세우고 사진이나 블랙박스 영상을 확보한 후 보험사에 연락한다.", kh: "អែបឡាននៅកន្លែងមានសុវត្ថិភាព ថតរូបភាព ឬរក្សាទុកវីដេអូកាមេរ៉ាឡាន (Dashcam) រួចទាក់ទងទៅក្រុមហ៊ុនធានារ៉ាប់រង។ (Correct Action)" },
+                    { ko: "상대방과 싸워서 화를 내며 즉시 현장을 떠난다.", kh: "ឈ្លោះប្រកែកជាមួយភាគីម្ខាងទៀតដោយខឹងសម្បារ រួចបើកឡានរត់ចេញពីកន្លែងកើតហេតុភ្លាមៗ។" },
+                    { ko: "사고 현장에 차를 그대로 세워두고 경찰관이 올 때까지 도로를 다 막아놓는다.", kh: "ទុកឡានចោលនៅចំកណ្តាលផ្លូវកន្លែងកើតហេតុដដែលដើម្បីបិទផ្លូវរហូតដល់ប៉ូលីសមកដល់។" }
+                ],
+                answerIndex: 1,
+                explanation: "នៅពេលមានគ្រោះថ្នាក់ស្រាលៗ ត្រូវថតរូបភាពទីតាំងឡានទាំងសងខាង ឆែកកាមេរ៉ាឡាន (블랙박스) រួចអែបឡាននៅកន្លែងមានសុវត្ថិភាពដើម្បីកុំឱ្យស្ទះចរាចរណ៍ ទើបហៅក្រុមហ៊ុនធានារ៉ាប់រង (보험사) ដោះស្រាយ។",
+                pronunciation: "ហាន-គុក-គេ-ស៊ើ ឆា-ដុង-ឆា-គី-រី ខា-ប្យក-អ៊ុន ឆប់-ឆុក សา-គូ-កា ណាត់-ស៊ុល តេ...",
+                vocabBreakdown: [
+                    { word: "가벼운 사고", meaning: "គ្រោះថ្នាក់ស្រាលៗ" },
+                    { word: "블랙박스 영상", meaning: "វីដេអូកាមេរ៉ាឡាន" },
+                    { word: "보험사 연락", meaning: "ការទាក់ទងក្រុមហ៊ុនធានារ៉ាប់រង" }
+                ]
+            }
+        ];
+
+        // Hints Engine for implementing the power-ups
+        class HintsEngine {
+            translateQuestion() {
+                const currentQuestion = quizDatabase[quizManager.currentIndex];
+                const block = document.getElementById("question-translation-block");
+                block.classList.remove("hidden");
+                // Disable button
+                document.getElementById("powerup-trans-q").classList.add("opacity-50", "cursor-not-allowed");
+                document.getElementById("powerup-trans-q").disabled = true;
+            }
+
+            trigger5050() {
+                const currentQuestion = quizDatabase[quizManager.currentIndex];
+                const correctIdx = currentQuestion.answerIndex;
+                const totalOptions = currentQuestion.options.length;
+
+                // Pick one random incorrect option to keep
+                let incorrectToKeep = -1;
+                while (true) {
+                    let rand = Math.floor(Math.random() * totalOptions);
+                    if (rand !== correctIdx) {
+                        incorrectToKeep = rand;
+                        break;
+                    }
+                }
+
+                // Hide the other 2 incorrect options
+                const buttons = document.querySelectorAll(".option-btn");
+                buttons.forEach((btn, idx) => {
+                    if (idx !== correctIdx && idx !== incorrectToKeep) {
+                        btn.classList.add("opacity-20", "pointer-events-none");
+                    }
+                });
+
+                // Disable button
+                document.getElementById("powerup-5050").classList.add("opacity-50", "cursor-not-allowed");
+                document.getElementById("powerup-5050").disabled = true;
+            }
+
+            translateAnswers() {
+                const translationTexts = document.querySelectorAll(".option-trans-text");
+                translationTexts.forEach(text => {
+                    text.classList.remove("hidden");
+                });
+                // Disable button
+                document.getElementById("powerup-trans-a").classList.add("opacity-50", "cursor-not-allowed");
+                document.getElementById("powerup-trans-a").disabled = true;
+            }
+
+            resetPowerupsState() {
+                const qBtn = document.getElementById("powerup-trans-q");
+                const fBtn = document.getElementById("powerup-5050");
+                const aBtn = document.getElementById("powerup-trans-a");
+
+                qBtn.disabled = false;
+                qBtn.classList.remove("opacity-50", "cursor-not-allowed");
+
+                fBtn.disabled = false;
+                fBtn.classList.remove("opacity-50", "cursor-not-allowed");
+
+                aBtn.disabled = false;
+                aBtn.classList.remove("opacity-50", "cursor-not-allowed");
+            }
+        }
+
+        // Dual-Engine TTS System
+        class SoundEngine {
+            constructor() {
+                this.currentAudio = null;
+                this.currentUtterance = null;
+                this.isPlaying = false;
+            }
+
+            speak(text, lang) {
+                this.stop();
+
+                const encodedText = encodeURIComponent(text);
+                const googleUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${lang}&client=tw-ob&q=${encodedText}`;
+
+                this.currentAudio = new Audio(googleUrl);
+                this.isPlaying = true;
+                this.updateSpeakerIcon(true);
+
+                this.currentAudio.play().then(() => {
+                    this.currentAudio.onended = () => {
+                        this.isPlaying = false;
+                        this.updateSpeakerIcon(false);
+                    };
+                }).catch(err => {
+                    // Fallback to Web Speech API
+                    console.log("Using Web Speech API Fallback...");
+                    if ('speechSynthesis' in window) {
+                        this.currentUtterance = new SpeechSynthesisUtterance(text);
+                        this.currentUtterance.lang = lang === 'ko' ? 'ko-KR' : 'km-KH';
+                        this.currentUtterance.onend = () => {
+                            this.isPlaying = false;
+                            this.updateSpeakerIcon(false);
+                        };
+                        window.speechSynthesis.speak(this.currentUtterance);
+                    } else {
+                        this.isPlaying = false;
+                        this.updateSpeakerIcon(false);
+                    }
+                });
+            }
+
+            stop() {
+                if (this.currentAudio) {
+                    this.currentAudio.pause();
+                    this.currentAudio = null;
+                }
+                if (window.speechSynthesis) {
+                    window.speechSynthesis.cancel();
+                }
+                this.isPlaying = false;
+                this.updateSpeakerIcon(false);
+            }
+
+            togglePlay() {
+                if (this.isPlaying) {
+                    this.stop();
+                } else {
+                    const currentQuestion = quizDatabase[quizManager.currentIndex];
+                    // Read Korean Question first
+                    this.speak(currentQuestion.questionKo, 'ko');
+                }
+            }
+
+            updateSpeakerIcon(active) {
+                const icon = document.getElementById("speaker-icon");
+                if (active) {
+                    icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />`;
+                    document.getElementById("tts-btn").classList.add("bg-yellow-500/30", "animate-pulse");
+                } else {
+                    icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M12 18.75V5.25L7.75 9H4.5a.75.75 0 00-.75.75v4.5c0 .414.336.75.75.75h3.25L12 18.75z" />`;
+                    document.getElementById("tts-btn").classList.remove("bg-yellow-500/30", "animate-pulse");
+                }
+            }
+        }
+
+        // Quiz Manager to control state and flow
+        class QuizManager {
+            constructor() {
+                this.currentIndex = 0;
+                this.score = 0;
+                this.answered = false;
+                this.userAnswers = Array(30).fill(null);
+            }
+
+            startQuiz() {
+                document.getElementById("start-screen").classList.add("hidden");
+                document.getElementById("quiz-container").classList.remove("hidden");
+                document.getElementById("result-screen").classList.add("hidden");
+                this.currentIndex = 0;
+                this.score = 0;
+                this.userAnswers.fill(null);
+                this.answered = false;
+                this.renderQuestion();
+            }
+
+            renderQuestion() {
+                this.answered = false;
+                soundEngine.stop();
+                hintsEngine.resetPowerupsState();
+
+                const question = quizDatabase[this.currentIndex];
+                
+                // Update UI Badges & counters
+                document.getElementById("question-badge").innerText = `សំណួរទី ${this.currentIndex + 1}`;
+                document.getElementById("section-badge").innerText = question.section;
+                document.getElementById("score-counter").innerText = `${this.score}/${this.currentIndex}`;
+                
+                const progressPercent = (this.currentIndex / 30) * 100;
+                document.getElementById("progress-bar-fill").style.width = `${progressPercent}%`;
+
+                // Set Question texts
+                document.getElementById("question-text-ko").innerText = question.questionKo;
+                document.getElementById("question-text-kh").innerText = question.questionKh;
+                document.getElementById("question-pronunciation").innerText = `របៀបអាន៖ ${question.pronunciation}`;
+                
+                // Reset hidden translation blocks
+                document.getElementById("question-translation-block").classList.add("hidden");
+                document.getElementById("explanation-card").classList.add("hidden");
+                document.getElementById("next-btn").classList.add("hidden");
+
+                // Render options
+                const optionsContainer = document.getElementById("options-container");
+                optionsContainer.innerHTML = "";
+
+                question.options.forEach((opt, idx) => {
+                    const btn = document.createElement("button");
+                    btn.className = "option-btn w-full text-left p-4 rounded-xl border border-gray-800 bg-[#1e2538] hover:bg-[#252e46] transition duration-150 active:scale-[0.99] flex flex-col justify-between";
+                    btn.onclick = () => this.checkAnswer(idx);
+
+                    btn.innerHTML = `
+                        <div class="flex items-start space-x-3">
+                            <span class="bg-gray-800 text-gray-400 font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0 mt-0.5">${idx + 1}</span>
+                            <div class="flex-grow">
+                                <p class="text-sm sm:text-base font-semibold text-white tracking-wide">${opt.ko}</p>
+                                <p class="option-trans-text hidden text-xs text-gray-400 mt-1">${opt.kh}</p>
+                            </div>
+                        </div>
+                    `;
+                    optionsContainer.appendChild(btn);
+                });
+            }
+
+            checkAnswer(selectedIndex) {
+                if (this.answered) return;
+                this.answered = true;
+                this.userAnswers[this.currentIndex] = selectedIndex;
+
+                const question = quizDatabase[this.currentIndex];
+                const correctIndex = question.answerIndex;
+                const isCorrect = (selectedIndex === correctIndex);
+
+                if (isCorrect) this.score++;
+                document.getElementById("score-counter").innerText = `${this.score}/${this.currentIndex + 1}`;
+
+                // Update UI options with Correct/Incorrect colors
+                const buttons = document.querySelectorAll(".option-btn");
+                buttons.forEach((btn, idx) => {
+                    btn.onclick = null; // Disable further clicking
+                    btn.classList.remove("hover:bg-[#252e46]", "active:scale-[0.99]");
+                    
+                    // Always show answers Khmer translation
+                    btn.querySelector(".option-trans-text").classList.remove("hidden");
+
+                    if (idx === correctIndex) {
+                        btn.classList.add("border-[#10B981]", "bg-[#10B981]/10");
+                        btn.querySelector("span").className = "bg-[#10B981] text-white font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0 mt-0.5";
+                    } else if (idx === selectedIndex) {
+                        btn.classList.add("border-[#EF4444]", "bg-[#EF4444]/10");
+                        btn.querySelector("span").className = "bg-[#EF4444] text-white font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0 mt-0.5";
+                    } else {
+                        btn.classList.add("opacity-40");
+                    }
+                });
+
+                // Force Reveal Question translation
+                document.getElementById("question-translation-block").classList.remove("hidden");
+
+                // Show Explanation Card
+                const explCard = document.getElementById("explanation-card");
+                explCard.classList.remove("hidden");
+                
+                const emojiSpan = document.getElementById("correct-status-emoji");
+                const textSpan = document.getElementById("correct-status-text");
+                
+                if (isCorrect) {
+                    emojiSpan.innerText = "🎉";
+                    textSpan.innerText = "ចម្លើយត្រឹមត្រូវ! (정답입니다!)";
+                    textSpan.className = "font-bold text-[#10B981] text-sm";
+                    explCard.className = "bg-[#111625] p-5 rounded-xl border-l-4 border-[#10B981] space-y-4";
+                } else {
+                    emojiSpan.innerText = "❌";
+                    textSpan.innerText = "មិនត្រឹមត្រូវទេ! (오답입니다!)";
+                    textSpan.className = "font-bold text-[#EF4444] text-sm";
+                    explCard.className = "bg-[#111625] p-5 rounded-xl border-l-4 border-[#EF4444] space-y-4";
+                }
+
+                document.getElementById("explanation-text").innerText = question.explanation;
+
+                // Load Vocab Breakdown
+                const vocabList = document.getElementById("vocab-list");
+                vocabList.innerHTML = "";
+                question.vocabBreakdown.forEach(item => {
+                    const div = document.createElement("div");
+                    div.className = "bg-[#0A0E1A] p-2.5 rounded-lg border border-gray-800 text-xs";
+                    div.innerHTML = `
+                        <span class="text-yellow-400 font-bold block mb-0.5">${item.word}</span>
+                        <span class="text-gray-300">${item.meaning}</span>
+                    `;
+                    vocabList.appendChild(div);
+                });
+
+                // Show Next Button
+                document.getElementById("next-btn").classList.remove("hidden");
+
+                // Speak Cambodian Pronunciation Guidance translation auto
+                soundEngine.speak(question.questionKh, 'km');
+            }
+
+            nextQuestion() {
+                this.currentIndex++;
+                if (this.currentIndex < 30) {
+                    this.renderQuestion();
+                } else {
+                    this.showResults();
+                }
+            }
+
+            showResults() {
+                soundEngine.stop();
+                document.getElementById("quiz-container").classList.add("hidden");
+                document.getElementById("result-screen").classList.remove("hidden");
+
+                document.getElementById("final-score").innerText = this.score;
+                
+                // Set rating message
+                let msg = "";
+                if (this.score >= 26) {
+                    msg = "ពូកែណាស់! លោកអ្នកបានយល់ដឹងច្បាស់ពីមេរៀន 사건과 사고 ហើយ (아주 훌륭합니다!)";
+                } else if (this.score >= 18) {
+                    msg = "ល្អណាស់! សមត្ថភាពរបស់អ្នកគ្រប់គ្រាន់ក្នុងការប្រឡង (잘했습니다!)";
+                } else {
+                    msg = "សូមព្យាយាមរៀនបន្ថែម និងអនុវត្តឡើងវិញដើម្បីទទួលបានពិន្ទុខ្ពស់ជាងនេះ (힘내세요!)";
+                }
+                document.getElementById("rating-message").innerText = msg;
+
+                // Render review matrix directory buttons
+                reviewManager.renderReviewDirectory();
+            }
+
+            restartQuiz() {
+                this.startQuiz();
+            }
+        }
+
+        // Review mode for browsing answers after quiz completion
+        class ReviewManager {
+            renderReviewDirectory() {
+                const listContainer = document.getElementById("review-list");
+                listContainer.classList.remove("hidden");
+
+                const grid = listContainer.querySelector("div");
+                grid.innerHTML = "";
+
+                quizDatabase.forEach((q, idx) => {
+                    const btn = document.createElement("button");
+                    const userAns = quizManager.userAnswers[idx];
+                    const isCorrect = (userAns === q.answerIndex);
+
+                    btn.innerText = idx + 1;
+                    btn.className = `p-3 rounded-lg font-bold text-center border transition ${
+                        isCorrect 
+                        ? "bg-[#10B981]/20 border-[#10B981] text-[#10B981]" 
+                        : "bg-[#EF4444]/20 border-[#EF4444] text-[#EF4444]"
+                    }`;
+                    
+                    btn.onclick = () => {
+                        this.viewSpecificQuestion(idx);
+                    };
+                    grid.appendChild(btn);
+                });
+            }
+
+            enableReviewMode() {
+                // Show quiz container but in view only state
+                document.getElementById("result-screen").classList.add("hidden");
+                document.getElementById("quiz-container").classList.remove("hidden");
+                this.viewSpecificQuestion(0);
+            }
+
+            viewSpecificQuestion(index) {
+                quizManager.currentIndex = index;
+                quizManager.renderQuestion();
+                
+                // Show immediately the answers and translations
+                quizManager.answered = true;
+                document.getElementById("question-translation-block").classList.remove("hidden");
+                document.getElementById("explanation-card").classList.remove("hidden");
+
+                // Highlight chosen option vs correct option
+                const question = quizDatabase[index];
+                const userAns = quizManager.userAnswers[index];
+                const correctIdx = question.answerIndex;
+
+                const buttons = document.querySelectorAll(".option-btn");
+                buttons.forEach((btn, idx) => {
+                    btn.onclick = null;
+                    btn.classList.remove("hover:bg-[#252e46]", "active:scale-[0.99]");
+                    btn.querySelector(".option-trans-text").classList.remove("hidden");
+
+                    if (idx === correctIdx) {
+                        btn.classList.add("border-[#10B981]", "bg-[#10B981]/10");
+                    } else if (idx === userAns) {
+                        btn.classList.add("border-[#EF4444]", "bg-[#EF4444]/10");
+                    } else {
+                        btn.classList.add("opacity-40");
+                    }
+                });
+
+                // Explanatory section
+                document.getElementById("explanation-text").innerText = question.explanation;
+                
+                const emojiSpan = document.getElementById("correct-status-emoji");
+                const textSpan = document.getElementById("correct-status-text");
+                const explCard = document.getElementById("explanation-card");
+
+                if (userAns === correctIdx) {
+                    emojiSpan.innerText = "🎉";
+                    textSpan.innerText = `ចម្លើយរបស់អ្នក៖ ត្រឹមត្រូវ! (សំណួរទី ${index + 1})`;
+                    textSpan.className = "font-bold text-[#10B981] text-sm";
+                    explCard.className = "bg-[#111625] p-5 rounded-xl border-l-4 border-[#10B981] space-y-4";
+                } else {
+                    emojiSpan.innerText = "❌";
+                    textSpan.innerText = `ចម្លើយរបស់អ្នក៖ មិនត្រឹមត្រូវ! (សំណួរទី ${index + 1})`;
+                    textSpan.className = "font-bold text-[#EF4444] text-sm";
+                    explCard.className = "bg-[#111625] p-5 rounded-xl border-l-4 border-[#EF4444] space-y-4";
+                }
+
+                // Show vocab lists
+                const vocabList = document.getElementById("vocab-list");
+                vocabList.innerHTML = "";
+                question.vocabBreakdown.forEach(item => {
+                    const div = document.createElement("div");
+                    div.className = "bg-[#0A0E1A] p-2.5 rounded-lg border border-gray-800 text-xs";
+                    div.innerHTML = `
+                        <span class="text-yellow-400 font-bold block mb-0.5">${item.word}</span>
+                        <span class="text-gray-300">${item.meaning}</span>
+                    `;
+                    vocabList.appendChild(div);
+                });
+
+                // In review mode, let next button go to next review or return to final screen
+                const nextBtn = document.getElementById("next-btn");
+                nextBtn.classList.remove("hidden");
+                
+                if (index < 29) {
+                    nextBtn.innerText = "សំណួរបន្ទាប់ ➔";
+                    nextBtn.onclick = () => {
+                        this.viewSpecificQuestion(index + 1);
+                    };
+                } else {
+                    nextBtn.innerText = "ត្រឡប់ទៅលទ្ធផលចុងក្រោយ ➔";
+                    nextBtn.onclick = () => {
+                        document.getElementById("quiz-container").classList.add("hidden");
+                        document.getElementById("result-screen").classList.remove("hidden");
+                        this.renderReviewDirectory();
+                    };
+                }
+            }
+        }
+
+        // Initialize Global Engines
+        const hintsEngine = new HintsEngine();
+        const soundEngine = new SoundEngine();
+        const quizManager = new QuizManager();
+        const reviewManager = new ReviewManager();
+
+    </script>
+</body>
+</html>
